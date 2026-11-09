@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_content_gallery_item",
+  "info": {
+    "displayName": "Gallery item"
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "caption": {
+      "type": "text"
+    },
+    "image": {
+      "type": "component",
+      "component": "shared.image",
+      "repeatable": false
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "backgroundColor": {
+      "type": "string",
+      "regex": "^#[0-9a-fA-F]{6}$"
+    }
+  }
+}

@@ -1,0 +1,128 @@
+import type { Card, Homepage } from '@/lib/homepage-types';
+import { CmsImage } from './CmsImage';
+import { CmsLink } from './CmsLink';
+import { Interactions, MobileNavigation, OrderTrigger } from './Interactions';
+import { NotificationForm } from './NotificationForm';
+import { Carousel } from './Carousel';
+import { ScrollReveals } from './Motion';
+import { HeroMotion } from './HeroMotion';
+import styles from './homepage.module.css';
+
+function ContentCard({ card, mediaFirst = true }: { card: Card; mediaFirst?: boolean }) {
+  return <article className={styles.card}>
+    {mediaFirst && <CmsImage image={card.image} />}
+    <h3>{card.title}</h3>
+    {card.body && <p>{card.body}</p>}
+    {!mediaFirst && <CmsImage image={card.image} />}
+    <CmsImage image={card.secondaryImage} />
+    {card.link && <CmsLink link={card.link} />}
+  </article>;
+}
+
+export function HomepageView({ page }: { page: Homepage }) {
+  const price = new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: page.product.currency, maximumFractionDigits: 2, minimumFractionDigits: 0,
+  }).format(Number(page.product.price));
+  const links = page.navigation.links.map(link => <CmsLink key={link.id} link={link} />);
+
+  return <Interactions form={<NotificationForm copy={page.notification} />} closeLabel={page.notification.closeLabel} anchorId={page.notification.anchorId}>
+    <ScrollReveals />
+    <header className={styles.header}>
+      <a className={styles.brand} href="#top" aria-label={page.brand.name}>
+        {page.brand.logo ? <CmsImage image={{ desktop: page.brand.logo, alt: page.brand.name }} /> : page.brand.name}
+      </a>
+      <nav className={styles.desktopNav} aria-label={page.navigation.label}>
+        {page.navigation.links.map(link => <CmsLink key={link.id} link={link} animate />)}
+      </nav>
+      <MobileNavigation brand={page.brand.name} mark={<CmsImage image={{ desktop: page.brand.mark, decorative: true }} />} label={page.navigation.menuLabel} closeLabel={page.navigation.closeLabel}>
+        <nav className={styles.mobileNavLinks} aria-label={page.navigation.label}>{links}</nav>
+        <OrderTrigger className={styles.menuOrderCard}>
+          <CmsImage image={page.product.image || page.gallery?.items[2]?.image} />
+          <span>{page.product.orderLabel} {page.product.name} · {price}</span>
+        </OrderTrigger>
+        <div className={styles.menuCredits}><p>{page.footer.copyright}</p><div>{page.footer.credits?.map(link => <CmsLink key={link.id} link={link} />)}{page.footer.builtBy && <span>{page.footer.builtBy}</span>}</div></div>
+      </MobileNavigation>
+      <OrderTrigger className={styles.orderLink} label={`${page.product.orderLabel} ${page.product.name} ${price}`}>
+        <CmsImage image={{ desktop: page.brand.mark, decorative: true }} />
+        <span>{page.product.orderLabel} <span className={styles.muted}>{page.product.name}</span> · {price}</span>
+      </OrderTrigger>
+    </header>
+    <main id="top">
+      <HeroMotion>
+        <CmsImage className={styles.heroImage} image={page.hero.image} eager />
+        <div className={styles.heroCopy}>
+          {page.hero.eyebrow && <p>{page.hero.eyebrow}</p>}
+          <h1 id="hero-title">{page.hero.title}</h1>
+          {page.hero.link && <CmsLink link={page.hero.link} />}
+        </div>
+      </HeroMotion>
+      {page.specifications && <section id={page.specifications.anchorId} className={styles.specifications}>
+        <h2 className={styles.sectionTitle} data-reveal><span>{page.specifications.eyebrow}</span>{page.specifications.title}</h2>
+        <div className={styles.specBody}>
+          <CmsImage className={styles.specImage} image={page.specifications.image} />
+          <div className={styles.specGrid}>{page.specifications.groups.map(group => <article key={group.id}>
+            <h3>{group.title}</h3>
+            <ul>{group.items.map(item => <li key={item.id}>{item.text}<span aria-hidden="true">•</span></li>)}</ul>
+          </article>)}</div>
+        </div>
+      </section>}
+      {(page.statement || page.audiences) && <section className={styles.audienceSection} id={page.audiences?.anchorId}>
+        {page.statement && <p className={styles.statement} data-reveal>{page.statement}</p>}
+        {page.audiences && <>
+          <div className={styles.audienceLayout}>
+            <h2 className={styles.label}>{page.audiences.label}</h2>
+            <div>{page.audiences.introduction && <p className={styles.introduction}>{page.audiences.introduction}</p>}
+              <div className={styles.audiences}>{page.audiences.groups.map(card => <ContentCard key={card.id} card={card} />)}</div>
+            </div>
+          </div>
+          <CmsImage className={styles.audienceImage} image={page.audiences.image} />
+        </>}
+      </section>}
+      {page.features && <section id={page.features.anchorId}>
+        <h2 className={`${styles.sectionTitle} ${styles.featuresTitle}`}>{page.features.title}</h2>
+        <Carousel label={page.features.title} previousLabel={page.features.previousLabel || page.features.title}
+          nextLabel={page.features.nextLabel || page.features.title} compact names={page.features.items.map(item => item.title)}
+          thumbnails={page.features.items.map(item => <CmsImage key={item.id} image={item.thumbnail ? { desktop: item.thumbnail, decorative: true } : { ...item.image, decorative: true }} />)}
+          slides={page.features.items.map(item => <article key={item.id} className={styles.feature}>
+          <CmsImage className={styles.featureImage} image={item.image} />
+          <h3>{item.title}</h3>
+          <div className={styles.featureCopy}>
+            {item.subtitle && <h4>{item.subtitle}</h4>}
+            {item.body && <p>{item.body}</p>}
+          </div>
+        </article>)} />
+      </section>}
+      {page.box && <section id={page.box.anchorId} className={styles.box}>
+        <h2 className={styles.sectionTitle} data-reveal><span>{page.box.eyebrow}</span>{page.box.title}</h2>
+        {page.box.description && <p className={styles.boxDescription}>{page.box.description}</p>}
+        <div className={styles.boxGrid}>{page.box.items.map(card => <ContentCard key={card.id} card={card} mediaFirst={false} />)}</div>
+        {page.box.statement && <p className={styles.boxStatement} data-reveal>{page.box.statement}</p>}
+      </section>}
+      {!!page.details?.length && <section className={styles.details}>
+        {page.details.map(card => <ContentCard key={card.id} card={card} />)}
+      </section>}
+      {page.gallery && <section id={page.gallery.anchorId} className={styles.gallery}>
+        {page.gallery.title && <h2 className={styles.sectionTitle}>{page.gallery.title}</h2>}
+        <Carousel label={page.gallery.title || page.product.name} previousLabel={page.gallery.previousLabel || page.product.name}
+          nextLabel={page.gallery.nextLabel || page.product.name} names={page.gallery.items.map(item => item.name)}
+          thumbnails={page.gallery.items.map(item => <CmsImage key={item.id} image={item.thumbnail ? { desktop: item.thumbnail, decorative: true } : { ...item.image, decorative: true }} />)}
+          slides={page.gallery.items.map(item => <figure key={item.id} className={styles.galleryItem}
+          style={item.backgroundColor && /^#[0-9a-f]{6}$/i.test(item.backgroundColor) ? { backgroundColor: item.backgroundColor } : undefined}>
+          <CmsImage image={item.image} />
+          <figcaption>{item.caption || item.name}</figcaption>
+        </figure>)} />
+      </section>}
+    </main>
+    <footer className={styles.footer}>
+      <p className={styles.footerStatement}>{page.footer.statement}</p>
+      <nav aria-label={page.footer.navigationLabel}><h2>{page.footer.navigationLabel}</h2>{links}</nav>
+      {page.footer.year && <p>{page.footer.yearLabel && <span className={styles.label}>{page.footer.yearLabel}</span>}{page.footer.year}</p>}
+      <div className={styles.credits}>
+        {page.footer.copyright && <p>{page.footer.copyright}</p>}
+        {page.footer.builtBy && <p>{page.footer.builtBy}</p>}
+        {page.footer.credits?.map(link => <CmsLink key={link.id} link={link} />)}
+        {page.footer.contributors?.map(link => <CmsLink key={link.id} link={link} />)}
+      </div>
+    </footer>
+  </Interactions>;
+}

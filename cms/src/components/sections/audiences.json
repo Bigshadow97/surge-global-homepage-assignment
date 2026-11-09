@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_sections_audiences",
+  "info": {
+    "displayName": "Audience section"
+  },
+  "attributes": {
+    "anchorId": {
+      "type": "string",
+      "required": true,
+      "regex": "^[a-z][a-z0-9-]*$"
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "introduction": {
+      "type": "text"
+    },
+    "groups": {
+      "type": "component",
+      "component": "content.card",
+      "repeatable": true,
+      "required": true
+    },
+    "image": {
+      "type": "component",
+      "component": "shared.image",
+      "repeatable": false
+    }
+  }
+}

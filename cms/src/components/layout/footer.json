@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_layout_footer",
+  "info": {
+    "displayName": "Footer"
+  },
+  "attributes": {
+    "statement": {
+      "type": "text",
+      "required": true
+    },
+    "navigationLabel": {
+      "type": "string",
+      "required": true
+    },
+    "yearLabel": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer",
+      "min": 2000,
+      "max": 9999
+    },
+    "copyright": {
+      "type": "string"
+    },
+    "credits": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": true
+    },
+    "contributors": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": true
+    },
+    "builtBy": {
+      "type": "string"
+    }
+  }
+}

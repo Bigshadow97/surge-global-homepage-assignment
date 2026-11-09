@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_layout_navigation",
+  "info": {
+    "displayName": "Navigation"
+  },
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "menuLabel": {
+      "type": "string",
+      "required": true
+    },
+    "closeLabel": {
+      "type": "string",
+      "required": true
+    },
+    "links": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": true,
+      "required": true
+    }
+  }
+}

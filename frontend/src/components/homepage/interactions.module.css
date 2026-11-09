@@ -1,0 +1,55 @@
+.modal { border: 0; padding: 0; width: min(550px, calc(100% - 24px)); max-height: calc(100svh - 24px); border-radius: 4px; box-shadow: 0 8px 30px #0003; color: #000; }
+.modal::backdrop { background: rgb(0 0 0 / 48%); }
+.modalPanel { padding: 34px 20px 54px; }
+.modalTitle { font: 400 clamp(64px, 8vw, 100px)/1 var(--font-editorial); text-align: center; letter-spacing: -0.04em; }
+.description { max-width: 300px; margin: 12px auto 28px; text-align: center; font-size: 18px; line-height: 1.35; color: #777; }
+.form { margin-top: 28px; }
+.form input[type=email] { appearance: none; width: 100%; border: 0; border-bottom: 1px solid #ccc; padding: 0 0 6px; font: inherit; border-radius: 0; background: #fff; color: #000; }
+.form input[aria-invalid=true] { border-color: #ff2200; color: #ff2200; }
+.form input:focus { outline: none; border-bottom-color: #000; box-shadow: 0 1px #000; }
+.submit { display: block; width: 100%; text-align: left; padding: 20px; margin-top: 35px; border: 0; border-radius: 4px; background: #000; color: #fff; font-weight: 600; min-height: 60px; }
+.submit:hover, .form:has([aria-invalid=true]) .submit { background: #ff2200; }
+.submit:disabled { opacity: .6; cursor: wait; }
+.close { display: block; margin: 36px auto 0; padding: 4px 12px; border: 0; color: #777; background: transparent; }
+.error { color: #ff2200; font-size: 12px; margin-top: 4px; }
+.success { padding: 40px 10px; text-align: center; font-size: 20px; }
+.honeypot, .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mobileNavigation { display: none; }
+.menuTrigger { border: 0; padding: 8px; background: none; color: inherit; }
+.dots { display: block; width: 20px; height: 20px; background: radial-gradient(circle, currentColor 2px, transparent 2.5px) 0 0 / 6.5px 6.5px; }
+.menuDialog { position: fixed; inset: 0; margin: 0; border: 0; padding: 12px; width: 100%; height: 100svh; max-width: none; max-height: none; background: white; color: black; }
+.menuHeader { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #ccc; font-size: 28px; font-weight: 600; }
+.menuHeader button { background: transparent; border: 0; font-size: 44px; line-height: 1; padding: 0 8px; }
+.mark { justify-self: end; width: 30px; height: 30px; }
+.carousel { position: relative; }
+.slide[hidden] { display: none; }
+.carouselControls { position: absolute; z-index: 1; inset: auto 40px 48px; display: flex; justify-content: space-between; align-items: center; color: white; pointer-events: none; }
+.carouselControls button { pointer-events: auto; background: #0007; border: 1px solid #ffffff50; color: white; width: 48px; height: 48px; border-radius: 50%; font-size: 24px; }
+.carouselControls button:disabled { opacity: .25; cursor: default; }
+.carouselControls span { font-size: 14px; }
+.compactControls { bottom: 64px; }
+.progress { position: absolute; bottom: 24px; left: 33%; right: 33%; display: flex; gap: 5px; }
+.progress button { padding: 10px 0; flex: 1; background: transparent; border: 0; position: relative; }
+.progress button::after { content: ''; position: absolute; top: 9px; left: 0; right: 0; height: 1px; background: #ffffff60; }
+.progress button[aria-current=true]::after { background: #fff; }
+.thumbnails { display: flex; justify-content: center; gap: 8px; padding: 12px; background: #111; }
+.thumbnails button { border: 1px solid transparent; padding: 0; background: none; opacity: .5; width: 88px; height: 56px; overflow: hidden; }
+.thumbnails button[aria-current=true] { opacity: 1; border-color: white; }
+.thumbnails picture, .thumbnails img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .scrollScene { height: calc((var(--slide-count) - 1) * 75svh + 100svh); }
+  .sceneViewport { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .sceneViewport .slide > article { min-height: calc(100svh - 80px); }
+  .sceneViewport .slide > figure { height: calc(100svh - 80px); min-height: 0; }
+  .sceneViewport .slide > figure picture, .sceneViewport .slide > figure img { height: 100%; object-fit: cover; }
+  .sceneViewport .carouselControls { bottom: 80px; }
+  .sceneViewport .progress { bottom: 75px; }
+}
+@media (max-width: 900px) {
+  .mobileNavigation { display: block; }
+  .modalPanel { padding: 32px 20px 40px; }
+  .carouselControls { left: 12px; right: 12px; bottom: 76px; }
+  .progress { left: 12%; right: 12%; bottom: 68px; }
+  .compactControls { bottom: 72px; }
+  .thumbnails button { width: 58px; height: 38px; }
+}

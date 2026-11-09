@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_content_product",
+  "info": {
+    "displayName": "Product and price"
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "price": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "currency": {
+      "type": "string",
+      "required": true,
+      "minLength": 3,
+      "maxLength": 3,
+      "regex": "^[A-Z]{3}$"
+    },
+    "orderLabel": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "component",
+      "component": "shared.image",
+      "repeatable": false
+    }
+  }
+}

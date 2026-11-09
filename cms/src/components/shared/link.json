@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_shared_link",
+  "info": {
+    "displayName": "Link"
+  },
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    },
+    "accessibleLabel": {
+      "type": "string"
+    },
+    "newTab": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_shared_seo",
+  "info": {
+    "displayName": "SEO"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "canonicalUrl": {
+      "type": "string"
+    },
+    "socialTitle": {
+      "type": "string"
+    },
+    "socialDescription": {
+      "type": "text"
+    },
+    "socialImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

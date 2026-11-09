@@ -1,0 +1,365 @@
+{
+  "brand": {
+    "name": "Nōta",
+    "mark": "mark"
+  },
+  "navigation": {
+    "label": "Navigation",
+    "menuLabel": "Open navigation",
+    "closeLabel": "Close navigation",
+    "links": [
+      {
+        "label": "Specifications",
+        "href": "#specifications",
+        "newTab": false
+      },
+      {
+        "label": "Who it’s for",
+        "href": "#audiences",
+        "newTab": false
+      },
+      {
+        "label": "About",
+        "href": "#about",
+        "newTab": false
+      },
+      {
+        "label": "Inside the box",
+        "href": "#inside-the-box",
+        "newTab": false
+      }
+    ]
+  },
+  "product": {
+    "name": "Nota One",
+    "price": 300,
+    "currency": "USD",
+    "orderLabel": "Order",
+    "image": {
+      "desktop": "colours",
+      "alt": "Blue smart pen and cap",
+      "decorative": false
+    }
+  },
+  "hero": {
+    "title": "Smart pen\nfor real thinking",
+    "image": {
+      "desktop": "hero",
+      "alt": "Silver smart fountain pen",
+      "decorative": false
+    }
+  },
+  "specifications": {
+    "anchorId": "specifications",
+    "eyebrow": "Nota pen",
+    "title": "Specifications",
+    "image": {
+      "desktop": "pen",
+      "alt": "Black smart pen",
+      "decorative": false
+    },
+    "groups": [
+      {
+        "title": "Writing System",
+        "items": [
+          {
+            "text": "Fountain pen nib"
+          },
+          {
+            "text": "Natural ink flow"
+          },
+          {
+            "text": "Replaceable fountain-pen ink cartridge"
+          },
+          {
+            "text": "Designed for precise, expressive handwriting"
+          }
+        ]
+      },
+      {
+        "title": "Capture Technology",
+        "items": [
+          {
+            "text": "High-precision optical tracking"
+          },
+          {
+            "text": "Real-time stroke capture"
+          },
+          {
+            "text": "Line-by-line accuracy"
+          },
+          {
+            "text": "Supports handwriting, diagrams, sketches"
+          }
+        ]
+      },
+      {
+        "title": "Digital Continuity",
+        "items": [
+          {
+            "text": "Notes sync automatically"
+          },
+          {
+            "text": "Searchable over time"
+          },
+          {
+            "text": "Structured with ai support"
+          },
+          {
+            "text": "Ready when you return"
+          }
+        ]
+      }
+    ]
+  },
+  "statement": "Some thoughts need time, space, and a physical trace to exist. Writing by hand creates focus, presence, and a deeper connection with ideas. This tool is built around that simple truth.",
+  "audiences": {
+    "anchorId": "audiences",
+    "label": "Who it’s for:",
+    "introduction": "This tool is made for people who think on paper. It keeps handwriting natural and focused, letting you write the way you always have without distractions or screens getting in the way.\n\nEverything you write syncs to the app, where your notes are organized, searchable, and ready to work with AI when you need more clarity or structure.",
+    "groups": [
+      {
+        "title": "Students & Learners",
+        "body": "Handwritten notes stay personal and intuitive, but become searchable, organized, and easy to study. Lectures, ideas, and revisions are captured as they are — then supported by AI summaries, text recognition, and quick navigation when it matters most."
+      },
+      {
+        "title": "Creators, Designers & Architects",
+        "body": "Sketches, diagrams, concepts, and fragments of ideas belong on paper. This tool makes sure they don’t disappear. Everything drawn or written is safely stored, easy to revisit, and ready to evolve into something bigger — without interrupting the creative flow."
+      },
+      {
+        "title": "Managers & Product Thinkers",
+        "body": "Meetings start on paper and end with structure. Notes turn into clear summaries, tasks, and follow-ups. The pen captures everything quietly, while the app helps organize decisions without pulling attention away from the room."
+      }
+    ],
+    "image": {
+      "desktop": "body",
+      "alt": "Aluminum smart pen body",
+      "decorative": false
+    }
+  },
+  "features": {
+    "anchorId": "about",
+    "title": "Works with\nsmart paper",
+    "previousLabel": "Previous feature",
+    "nextLabel": "Next feature",
+    "items": [
+      {
+        "title": "We use special paper\nwith a nearly invisible pattern",
+        "subtitle": "For the pen, it’s a precise map",
+        "body": "The pattern defines exact coordinates across the page, allowing the pen to capture every stroke with precision and consistency. For you, it feels like ordinary paper. For the system, it becomes a stable reference that turns handwriting into structured, accurate digital data.",
+        "image": {
+          "desktop": "notebook",
+          "alt": "Black smart notebook with an elastic band",
+          "decorative": false
+        }
+      },
+      {
+        "title": "Looks like paper.\nWorks like a system.",
+        "subtitle": "For you, it’s just a blank sheet",
+        "body": "You write freely, without grids, guides, or visible markers. The paper feels clean and familiar, keeping your focus on ideas instead of tools. Nothing distracts you from the act of writing. Nothing changes in how you write — only what becomes possible after.",
+        "image": {
+          "desktop": "paper",
+          "alt": "Open smart notebook",
+          "decorative": false
+        }
+      },
+      {
+        "title": "No delays. No glitches.\nNo random effects.",
+        "subtitle": "AI-powered structure",
+        "body": "Handwriting is processed in real time and enriched quietly in the background. AI recognizes text, structure, and context to organize notes, highlight key ideas, and connect thoughts over time. The technology stays invisible, so your focus remains fully on writing.",
+        "image": {
+          "desktop": "notes",
+          "alt": "Open notebook with handwritten notes and sketches",
+          "decorative": false
+        }
+      },
+      {
+        "title": "Everything you write is synced\nto your phone in real time",
+        "subtitle": "Your notes. Already there.",
+        "body": "Every note is instantly transferred to your device and safely stored in your personal space. Access your thoughts anytime, organize them effortlessly, and continue working across devices. Your handwriting becomes part of a system that is searchable, structured, and always available.",
+        "image": {
+          "desktop": "phone",
+          "alt": "Phone displaying synced handwritten notes",
+          "decorative": false
+        }
+      }
+    ]
+  },
+  "box": {
+    "anchorId": "inside-the-box",
+    "eyebrow": "Inside",
+    "title": "the box",
+    "description": "A complete, ready-to-use set",
+    "statement": "A precision smart pen with a solid aluminum body, designed for natural handwriting and accurate digital capture. Seamlessly connects to smart paper, translating every stroke into structured digital data — no screens, no distractions, just writing.",
+    "items": [
+      {
+        "title": "A complete, ready-to-use set",
+        "body": "Smart pen, Smartpaper notepad, charging cable, and instructions — carefully packaged for a hassle-free start.",
+        "image": {
+          "desktop": "boxSet",
+          "alt": "Packaged NŌTA pen and smart notebook",
+          "decorative": false
+        }
+      },
+      {
+        "title": "The NŌTA Smart Pen",
+        "body": "Aluminum body, USB-C charging, physical control button, and Bluetooth connectivity. Up to 8 hours of active use with a lightweight, balanced design for everyday writing.",
+        "image": {
+          "desktop": "boxPen",
+          "alt": "Silver smart fountain pen",
+          "decorative": false
+        }
+      },
+      {
+        "title": "Charging Adapter",
+        "body": "Compact USB-C power adapter with stable output for everyday charging. Designed for safe, efficient power delivery with minimal heat.",
+        "image": {
+          "desktop": "adapter",
+          "alt": "USB-C charging adapter",
+          "decorative": false
+        },
+        "secondaryImage": {
+          "desktop": "adapterDetail",
+          "alt": "USB-C charging connection",
+          "decorative": false
+        }
+      }
+    ]
+  },
+  "details": [
+    {
+      "title": "Flush-fit precision cap",
+      "image": {
+        "desktop": "cap",
+        "alt": "Flush-fit precision pen cap",
+        "decorative": false
+      }
+    },
+    {
+      "title": "Refined colors. Personal expression",
+      "image": {
+        "desktop": "colours",
+        "alt": "Blue smart pen and cap",
+        "decorative": false
+      }
+    },
+    {
+      "title": "Durable metal nib, low-profile control button",
+      "image": {
+        "desktop": "nib",
+        "alt": "Low-profile pen control button",
+        "decorative": false
+      }
+    },
+    {
+      "title": "Aluminum body",
+      "image": {
+        "desktop": "body",
+        "alt": "Aluminum smart pen body",
+        "decorative": false
+      }
+    }
+  ],
+  "gallery": {
+    "anchorId": "colours",
+    "previousLabel": "Previous pen colour",
+    "nextLabel": "Next pen colour",
+    "items": [
+      {
+        "name": "Silver",
+        "caption": "Impossible to overthink",
+        "image": {
+          "desktop": "silver",
+          "alt": "Silver smart fountain pen",
+          "decorative": false
+        },
+        "backgroundColor": "#808798"
+      },
+      {
+        "name": "Graphite Black",
+        "caption": "Graphite Black. Clarity in silence.",
+        "image": {
+          "desktop": "black",
+          "alt": "Black smart fountain pen",
+          "decorative": false
+        },
+        "backgroundColor": "#222228"
+      },
+      {
+        "name": "Mist Blue",
+        "caption": "Mist Blue. Light thinking.",
+        "image": {
+          "desktop": "blue",
+          "alt": "Blue smart fountain pen",
+          "decorative": false
+        },
+        "backgroundColor": "#626eae"
+      },
+      {
+        "name": "Precision Red",
+        "caption": "Precision Red. Form follows thought.",
+        "image": {
+          "desktop": "red",
+          "alt": "Red smart fountain pen",
+          "decorative": false
+        },
+        "backgroundColor": "#7e2839"
+      },
+      {
+        "name": "Bright Orange",
+        "caption": "Bright Orange. Steady focus.",
+        "image": {
+          "desktop": "orange",
+          "alt": "Orange smart fountain pen",
+          "decorative": false
+        },
+        "backgroundColor": "#bc582c"
+      }
+    ]
+  },
+  "notification": {
+    "anchorId": "order",
+    "title": "Stay ahead",
+    "description": "Launching soon. Get early access and insider updates",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "E-mail",
+    "submitLabel": "Notify me",
+    "pendingLabel": "Sending…",
+    "requiredMessage": "Это поле обязательно для заполнения",
+    "invalidMessage": "Something went wrong! Try again",
+    "successMessage": "All set. We’ll keep you posted",
+    "errorMessage": "Something went wrong! Try again",
+    "closeLabel": "Close"
+  },
+  "footer": {
+    "statement": "NŌTA creates tools that respect the way people think and write. Natural handwriting, quietly connected to digital structure.",
+    "navigationLabel": "Navigation",
+    "yearLabel": "Year",
+    "year": 2026,
+    "copyright": "@2026 Nōta Team",
+    "credits": [
+      {
+        "label": "Made in Taptop",
+        "href": "https://taptop.pro/",
+        "newTab": false
+      },
+      {
+        "label": "Designed by Alice",
+        "href": "https://www.behance.net/alicem",
+        "newTab": false
+      },
+      {
+        "label": "& UPROCK Studio",
+        "href": "https://www.uprock.ru/",
+        "newTab": false
+      }
+    ],
+    "contributors": [],
+    "builtBy": "Builded by NōtaTeam"
+  },
+  "seo": {
+    "title": "NŌTA | Writing Infrastructure for Modern Thinking",
+    "description": "Smart pen for real thinking. Natural handwriting, quietly connected to digital structure.",
+    "socialImage": "silver"
+  }
+}

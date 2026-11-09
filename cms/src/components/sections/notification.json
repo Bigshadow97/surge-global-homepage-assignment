@@ -1,0 +1,55 @@
+{
+  "collectionName": "components_sections_notification",
+  "info": {
+    "displayName": "Notification form content"
+  },
+  "attributes": {
+    "anchorId": {
+      "type": "string",
+      "required": true,
+      "regex": "^[a-z][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "emailLabel": {
+      "type": "string",
+      "required": true
+    },
+    "emailPlaceholder": {
+      "type": "string"
+    },
+    "submitLabel": {
+      "type": "string",
+      "required": true
+    },
+    "pendingLabel": {
+      "type": "string",
+      "required": true
+    },
+    "requiredMessage": {
+      "type": "string",
+      "required": true
+    },
+    "invalidMessage": {
+      "type": "string",
+      "required": true
+    },
+    "successMessage": {
+      "type": "string",
+      "required": true
+    },
+    "errorMessage": {
+      "type": "string",
+      "required": true
+    },
+    "closeLabel": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

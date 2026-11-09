@@ -1,0 +1,90 @@
+{
+  "kind": "singleType",
+  "collectionName": "homepages",
+  "info": {
+    "singularName": "homepage",
+    "pluralName": "homepages",
+    "displayName": "Homepage",
+    "description": "Homepage sections in reference order. Save a draft, then publish to update the site."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "brand": {
+      "type": "component",
+      "component": "shared.brand",
+      "repeatable": false,
+      "required": true
+    },
+    "navigation": {
+      "type": "component",
+      "component": "layout.navigation",
+      "repeatable": false,
+      "required": true
+    },
+    "product": {
+      "type": "component",
+      "component": "content.product",
+      "repeatable": false,
+      "required": true
+    },
+    "hero": {
+      "type": "component",
+      "component": "sections.hero",
+      "repeatable": false,
+      "required": true
+    },
+    "specifications": {
+      "type": "component",
+      "component": "sections.specifications",
+      "repeatable": false
+    },
+    "statement": {
+      "type": "text"
+    },
+    "audiences": {
+      "type": "component",
+      "component": "sections.audiences",
+      "repeatable": false
+    },
+    "features": {
+      "type": "component",
+      "component": "sections.features",
+      "repeatable": false
+    },
+    "box": {
+      "type": "component",
+      "component": "sections.box",
+      "repeatable": false
+    },
+    "details": {
+      "type": "component",
+      "component": "content.card",
+      "repeatable": true
+    },
+    "gallery": {
+      "type": "component",
+      "component": "sections.gallery",
+      "repeatable": false
+    },
+    "notification": {
+      "type": "component",
+      "component": "sections.notification",
+      "repeatable": false,
+      "required": true
+    },
+    "footer": {
+      "type": "component",
+      "component": "layout.footer",
+      "repeatable": false,
+      "required": true
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false,
+      "required": true
+    }
+  }
+}

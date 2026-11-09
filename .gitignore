@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Secrets (examples are safe to track)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Next.js / Strapi / TypeScript output
+.next/
+out/
+dist/
+build/
+.cache/
+.tmp/
+.strapi/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local data and uploaded media
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+cms/public/uploads/*
+!cms/public/uploads/.gitkeep
+
+# Logs, coverage, temporary inspection artifacts
+*.log
+coverage/
+tmp/
+.DS_Store
+Thumbs.db

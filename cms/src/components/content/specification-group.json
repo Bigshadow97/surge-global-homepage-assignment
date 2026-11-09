@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_content_specification_group",
+  "info": {
+    "displayName": "Specification group"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "component": "content.text-item",
+      "repeatable": true,
+      "required": true
+    }
+  }
+}

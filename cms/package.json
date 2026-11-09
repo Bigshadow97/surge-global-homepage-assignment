@@ -1,0 +1,48 @@
+{
+  "name": "cms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "typecheck": "tsc --noEmit",
+    "setup:env": "node scripts/setup-env.mjs",
+    "seed:homepage": "node scripts/seed-homepage.mjs",
+    "configure:notifications": "node scripts/configure-notifications.mjs",
+    "complete:media": "node scripts/complete-reference-media.mjs",
+    "prepare:production-env": "node scripts/prepare-production-env.mjs"
+  },
+  "dependencies": {
+    "@strapi/plugin-users-permissions": "5.61.0",
+    "@strapi/provider-upload-aws-s3": "5.61.0",
+    "@strapi/strapi": "5.61.0",
+    "pg": "8.23.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.6",
+    "styled-components": "6.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24.14.0 <25",
+    "npm": ">=11 <12"
+  },
+  "strapi": {
+    "uuid": "968c69e1-586a-4aa8-b019-6c2a1d5b8053"
+  },
+  "packageManager": "npm@11.9.0",
+  "overrides": {
+    "zod@4.4.3": "4.6.7",
+    "nodemailer@10.0.9": "10.4.0"
+  }
+}

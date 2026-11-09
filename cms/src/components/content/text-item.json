@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_content_text_item",
+  "info": {
+    "displayName": "Text item"
+  },
+  "attributes": {
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

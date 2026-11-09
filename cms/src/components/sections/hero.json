@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sections_hero",
+  "info": {
+    "displayName": "Hero"
+  },
+  "attributes": {
+    "title": {
+      "type": "text",
+      "required": true
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "image": {
+      "type": "component",
+      "component": "shared.image",
+      "repeatable": false
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    }
+  }
+}

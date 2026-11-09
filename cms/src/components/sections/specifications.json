@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_sections_specifications",
+  "info": {
+    "displayName": "Specifications"
+  },
+  "attributes": {
+    "anchorId": {
+      "type": "string",
+      "required": true,
+      "regex": "^[a-z][a-z0-9-]*$"
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "component",
+      "component": "shared.image",
+      "repeatable": false
+    },
+    "groups": {
+      "type": "component",
+      "component": "content.specification-group",
+      "repeatable": true,
+      "required": true
+    }
+  }
+}

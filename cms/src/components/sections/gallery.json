@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_sections_gallery",
+  "info": {
+    "displayName": "Product gallery"
+  },
+  "attributes": {
+    "anchorId": {
+      "type": "string",
+      "required": true,
+      "regex": "^[a-z][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "previousLabel": {
+      "type": "string"
+    },
+    "nextLabel": {
+      "type": "string"
+    },
+    "items": {
+      "type": "component",
+      "component": "content.gallery-item",
+      "repeatable": true,
+      "required": true
+    }
+  }
+}

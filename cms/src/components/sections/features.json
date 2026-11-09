@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_sections_features",
+  "info": {
+    "displayName": "Feature section"
+  },
+  "attributes": {
+    "anchorId": {
+      "type": "string",
+      "required": true,
+      "regex": "^[a-z][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "text",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "component": "content.feature",
+      "repeatable": true,
+      "required": true
+    },
+    "previousLabel": {
+      "type": "string"
+    },
+    "nextLabel": {
+      "type": "string"
+    }
+  }
+}

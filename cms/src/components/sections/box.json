@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_sections_box",
+  "info": {
+    "displayName": "Inside the box"
+  },
+  "attributes": {
+    "anchorId": {
+      "type": "string",
+      "required": true,
+      "regex": "^[a-z][a-z0-9-]*$"
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "statement": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "component": "content.card",
+      "repeatable": true,
+      "required": true
+    }
+  }
+}

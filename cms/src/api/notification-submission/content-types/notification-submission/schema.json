@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "notification_submissions",
+  "info": {
+    "singularName": "notification-submission",
+    "pluralName": "notification-submissions",
+    "displayName": "Notification submission",
+    "description": "Private notification registrations. No Content API routes are exposed."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "email": {
+      "type": "email",
+      "required": true,
+      "unique": true
+    },
+    "source": {
+      "type": "enumeration",
+      "enum": [
+        "homepage-notification"
+      ],
+      "default": "homepage-notification",
+      "required": true
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "unique": true,
+      "private": true
+    }
+  }
+}
