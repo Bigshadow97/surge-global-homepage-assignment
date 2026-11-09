@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "setup:env": "node scripts/setup-env.mjs",
     "seed:homepage": "node scripts/seed-homepage.mjs",
+    "seed:homepage:production": "node scripts/seed-homepage-production.mjs",
     "configure:notifications": "node scripts/configure-notifications.mjs",
     "complete:media": "node scripts/complete-reference-media.mjs",
     "prepare:production-env": "node scripts/prepare-production-env.mjs"
