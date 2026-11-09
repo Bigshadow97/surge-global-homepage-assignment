@@ -42,7 +42,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
       ...(env('UPLOAD_PROVIDER', 'local') === 'aws-s3' ? {
         provider: 'aws-s3',
         providerOptions: {
-          baseUrl: env('UPLOAD_BASE_URL'),
+          baseUrl: env('UPLOAD_BASE_URL') || undefined,
           rootPath: env('UPLOAD_ROOT_PATH', 'surge-assignment'),
           s3Options: {
             credentials: { accessKeyId: env('AWS_ACCESS_KEY_ID'), secretAccessKey: env('AWS_ACCESS_SECRET') },
@@ -51,7 +51,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
             forcePathStyle: env.bool('AWS_FORCE_PATH_STYLE', false),
             requestChecksumCalculation: 'WHEN_REQUIRED',
             responseChecksumValidation: 'WHEN_REQUIRED',
-            // Explicit undefined suppresses ACL headers on R2 / bucket-owner-enforced S3.
+            // 'private' enables Strapi signed URLs; blank omits ACL headers for public CDN storage.
             params: { Bucket: env('AWS_BUCKET'), ACL: env('AWS_ACL') || undefined },
           },
         },
