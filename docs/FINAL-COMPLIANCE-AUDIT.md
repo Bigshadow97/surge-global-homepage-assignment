@@ -1,5 +1,7 @@
 # Final compliance audit
 
+**11 November production form incident:** both Railway application deployments are now independently confirmed at `4ac72c3`. Existing frontend notification POSTs returned **403**. Read-only variable/value checks and sealed-name metadata confirm missing frontend **`PUBLIC_SITE_URL` and `NOTIFICATION_API_SECRET`**; local tests reproduce 403, then 503 if only Origin is repaired. The CMS secret is present. See [confirmed diagnosis and owner-only repair steps](NOTIFICATION-SUBMISSION-DIAGNOSIS.md). No production request/configuration write was made. Production persistence remains **NOT VERIFIED**, and the previously observed form failure is **CONFIRMED**. The earlier audit and uncommitted-working-tree descriptions below are historical snapshots, not current deployment claims.
+
 **Audited 10 November 2026. Overall: PARTIAL — functional implementation, but submission blockers remain.** All three pages of [assignment.pdf](../assignment.pdf) were read before auditing. Its requirements take precedence over optional polish.
 
 - Source: [Bigshadow97/surge-global-homepage-assignment](https://github.com/Bigshadow97/surge-global-homepage-assignment), `codex/complete-homepage-assignment`, local HEAD and remote branch both **`2f5b9448a1eb66d8ad0674ec120c33b04bebda69`**. Production SHA is user-reported; Railway deployment metadata was not available to independently bind the running deployment to that SHA.

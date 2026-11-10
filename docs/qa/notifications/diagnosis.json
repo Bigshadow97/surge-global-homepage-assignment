@@ -1,0 +1,50 @@
+{
+  "diagnosedLocalDate": "2026-11-11",
+  "rootCause": "CONFIRMED: required frontend notification configuration absent",
+  "activeFrontendAndCmsCommit": "4ac72c3dee507b2e50c5a98c172a7cfe481eae48",
+  "productionRequestsMadeByAgent": "GET health/admin/homepage/POST-only-route checks only; no form POST",
+  "railwayOperations": "Read-only status, variable consistency/name/sealed metadata and existing logs",
+  "frontendConfiguration": {
+    "PUBLIC_SITE_URL_present": false,
+    "NOTIFICATION_API_SECRET_present": false,
+    "STRAPI_URL_validAndMatchesSuppliedCmsOrigin": true,
+    "STRAPI_API_TOKEN_present": true,
+    "requiredVariablesAbsentFromCompleteNameMetadata": true,
+    "frontendSealedVariables": 0,
+    "metadataHasNextPage": false
+  },
+  "cmsConfiguration": {
+    "NOTIFICATION_API_SECRET_present": true,
+    "submissionSecretAtLeast32Characters": true,
+    "DATABASE_SCHEMA_isPublic": true
+  },
+  "existingFrontendPostFailuresUtc": [
+    { "timestamp": "2026-11-10T18:22:20.690885416Z", "status": 403 },
+    { "timestamp": "2026-11-10T18:24:17.376510694Z", "status": 403 },
+    { "timestamp": "2026-11-10T18:25:33.038311059Z", "status": 403 }
+  ],
+  "readOnlyHttpChecks": {
+    "frontendHealth": 200,
+    "cmsDatabaseHealth": 200,
+    "cmsBuiltinHealth": 204,
+    "cmsAdmin": 200,
+    "frontendNotificationGet": 405,
+    "cmsNotificationGet": 404
+  },
+  "localChecks": {
+    "configurationRegressionTests": "PASS 5/5",
+    "realLocalStrapiValidationPersistenceConcurrentDuplicateTest": "PASS; disposable localhost schema cleaned; original data unchanged",
+    "frontendTypecheck": "PASS",
+    "frontendLint": "PASS",
+    "frontendProductionBuild": "PASS",
+    "motionTests": "PASS 15/15",
+    "cmsTypecheck": "PASS",
+    "cmsProductionBuild": "PASS",
+    "localBrowserFixtureSuite": "PASS; validation/error recovery/success and all 75 poses both modes; zero page errors"
+  },
+  "applicationFunctionalityChanged": false,
+  "productionWritesOrConfigurationChanges": false,
+  "productionRepairApplied": false,
+  "productionPersistence": "NOT VERIFIED; existing form attempts failed with 403",
+  "secretValuesSavedInEvidence": false
+}
