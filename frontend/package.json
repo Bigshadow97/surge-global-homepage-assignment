@@ -8,7 +8,7 @@
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
-    "test:motion": "node --test scripts/motion.test.mjs scripts/frame-sequence.test.mjs scripts/worker-decoder.test.mjs"
+    "test:motion": "node --test scripts/motion.test.mjs scripts/frame-sequence.test.mjs scripts/worker-decoder.test.mjs scripts/motion-media.test.mjs"
   },
   "dependencies": {
     "next": "16.4.5",

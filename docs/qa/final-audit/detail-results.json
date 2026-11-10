@@ -1,0 +1,102 @@
+{
+  "reference": {
+    "paper": {
+      "y": 9262,
+      "text": "Works with"
+    },
+    "box": {
+      "y": 13724,
+      "text": "Inside"
+    },
+    "orderOpened": true
+  },
+  "production": {
+    "paper": {
+      "y": 8052.953125,
+      "text": "Works with\nsmart paper"
+    },
+    "box": {
+      "y": 12829.25,
+      "text": "Inside"
+    },
+    "modal": {
+      "dialogs": 1,
+      "visibleInputs": [
+        {
+          "type": "email",
+          "placeholder": "E-mail"
+        },
+        {
+          "type": "text",
+          "placeholder": ""
+        }
+      ],
+      "title": []
+    },
+    "frames": [
+      {
+        "fraction": 0,
+        "painted": "0",
+        "requested": "0"
+      },
+      {
+        "fraction": 0.18,
+        "painted": "17",
+        "requested": "17"
+      },
+      {
+        "fraction": 0.38,
+        "painted": "36",
+        "requested": "36"
+      },
+      {
+        "fraction": 0.6,
+        "painted": "57",
+        "requested": "57"
+      },
+      {
+        "fraction": 0.78,
+        "painted": "74",
+        "requested": "74"
+      },
+      {
+        "fraction": 0.45,
+        "painted": "43",
+        "requested": "43"
+      },
+      {
+        "fraction": 0.1,
+        "painted": "9",
+        "requested": "9"
+      },
+      {
+        "fraction": 0,
+        "painted": "0",
+        "requested": "0"
+      }
+    ],
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "frontend"
+      }
+    },
+    "robotsFile": {
+      "status": 404
+    },
+    "notificationGet": {
+      "status": 405
+    },
+    "motionRequests": [
+      {
+        "path": "/motion/hero/000.webp",
+        "bytes": 11688
+      },
+      {
+        "path": "/motion/frame-decoder.js",
+        "bytes": 1812
+      }
+    ]
+  }
+}

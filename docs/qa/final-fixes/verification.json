@@ -1,0 +1,16 @@
+{
+  "mode": "isolated local CMS/notification fixture; not production persistence",
+  "checks": [
+    "legacy published payload: all 75 forward/reverse poses",
+    "CMS contributor links, responsive bounds, keyboard focus, Escape, outside click and close control",
+    "mobile navigation, anchors, gallery thumbnails and keyboard",
+    "client validation, local-only server forwarding, failure recovery and success; no production/DB writes",
+    "CMS-selected 75-frame bundle, bounded single transfer/cache reuse, reordered card video and disabled audience video",
+    "published fixture media replacement changes pixels/version without restarting or rebuilding frontend",
+    "failed CMS frame source falls back to complete bundled legacy animation",
+    "CMS bundle works through main-thread Image.decode fallback when worker/bitmap APIs unavailable",
+    "reduced motion requests no frame worker/bundle/video",
+    "zero browser page errors"
+  ],
+  "pageErrors": []
+}

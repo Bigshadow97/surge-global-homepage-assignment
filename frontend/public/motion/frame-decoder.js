@@ -2,6 +2,7 @@
 const jobs = new Map(), queue = [], blobs = new Map();
 let active = 0, encodedBytes = 0;
 let bundle;
+let source = '/motion/hero.frames.bin', initialized = false;
 const MAX_ENCODED_BYTES = 2 * 1024 * 1024;
 function store(index, blob) {
   encodedBytes -= blobs.get(index)?.size || 0; blobs.set(index, blob); encodedBytes += blob.size;
@@ -9,20 +10,32 @@ function store(index, blob) {
 }
 function loadBundle() {
   if (!bundle) bundle = (async () => {
-    const response = await fetch('/motion/hero.frames.bin');
+    async function read(url) {
+    const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw new Error('Bundle unavailable');
     const buffer = await response.arrayBuffer(), view = new DataView(buffer);
     if (buffer.byteLength < 608 || buffer.byteLength > MAX_ENCODED_BYTES || view.getUint32(0) !== 0x4e4f5441 || view.getUint16(4, true) !== 75 || view.getUint16(6, true) !== 1) throw new Error('Invalid bundle');
+    const frames = [];
+    let previousEnd = 608;
     for (let index = 0; index < 75; index++) {
       const offset = view.getUint32(8 + index * 8, true), length = view.getUint32(12 + index * 8, true);
-      if (offset < 608 || !length || offset + length > buffer.byteLength) throw new Error('Invalid frame');
-      store(index, new Blob([new Uint8Array(buffer, offset, length)], { type: 'image/webp' }));
+      if (offset !== previousEnd || !length || offset + length > buffer.byteLength) throw new Error('Invalid frame');
+      frames.push(new Blob([new Uint8Array(buffer, offset, length)], { type: 'image/webp' }));
+      previousEnd = offset + length;
     }
+    frames.forEach((frame, index) => store(index, frame));
+    }
+    try { await read(source); }
+    catch (error) { if (source === '/motion/hero.frames.bin') throw error; await read('/motion/hero.frames.bin'); }
   })().catch(() => {}); // Individual frames remain a complete fallback.
   return bundle;
 }
 self.onmessage = ({ data }) => {
   if (data.type === 'cancel') { const job = jobs.get(data.id); if (job) { job.cancelled = true; job.controller.abort(); } return; }
+  if (!initialized) {
+    initialized = true;
+    if (typeof data.bundleUrl === 'string' && /^\/api\/motion\/hero\?v=[a-f0-9]{24}$/.test(data.bundleUrl)) source = data.bundleUrl;
+  }
   const job = { ...data, controller: new AbortController(), cancelled: false };
   jobs.set(job.id, job); queue.push(job); pump();
 };
@@ -46,6 +59,13 @@ async function decode(job) {
   try {
     if (typeof createImageBitmap !== 'function') { self.postMessage({ id: job.id, unsupported: true }); return; }
     let blob = blobs.get(job.index);
+    if (!blob) {
+      // CMS frames share one same-origin binary transfer; never mix them with raced legacy frames.
+      if (source !== '/motion/hero.frames.bin') {
+        await abortable(loadBundle(), job.controller.signal);
+        blob = blobs.get(job.index);
+      }
+    }
     if (!blob) {
       // Do not wait for the full bundle to display the first demanded image.
       // Once streamed, all reverse-scroll frames are available without 75 RTTs.

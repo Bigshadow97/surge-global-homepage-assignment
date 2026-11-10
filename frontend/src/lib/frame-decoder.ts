@@ -1,10 +1,12 @@
+import { bundleFrame, MAX_BUNDLE_BYTES } from './motion-media';
 export type DecodedFrame = { image: CanvasImageSource; width: number; height: number; bytes: number; close: () => void };
 
 /** Lazy worker: mobile/reduced-motion users never instantiate it. */
-export function createFrameDecoder() {
+export function createFrameDecoder(bundleUrl?: string) {
   type Job = { resolve: (image: ImageBitmap) => void; reject: (error: Error) => void };
   let worker: Worker | undefined, unsupported = false, sequence = 0;
   const jobs = new Map<number, Job>();
+  let fallbackBundle: Promise<ArrayBuffer | null> | undefined;
   const wrap = (image: ImageBitmap): DecodedFrame => ({ image, width: image.width, height: image.height, bytes: image.width * image.height * 4, close: () => image.close() });
   function unavailable() {
     unsupported = true; worker?.terminate(); worker = undefined;
@@ -25,9 +27,23 @@ export function createFrameDecoder() {
     } catch { unavailable(); }
   }
   async function fallback(index: number, signal: AbortSignal, width: number): Promise<DecodedFrame> {
-    const response = await fetch(`/motion/hero/${String(index).padStart(3, '0')}.webp`, { signal });
-    if (!response.ok) throw new Error('Frame unavailable');
-    const blob = await response.blob();
+    let blob: Blob | undefined;
+    if (bundleUrl) {
+      fallbackBundle ||= fetch(bundleUrl, { signal: AbortSignal.timeout(15000) }).then(async response => {
+        if (!response.ok) return null;
+        const buffer = await response.arrayBuffer();
+        if (buffer.byteLength > MAX_BUNDLE_BYTES) return null;
+        bundleFrame(buffer, 0); return buffer;
+      }).catch(() => null);
+      const buffer = await fallbackBundle;
+      if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+      if (buffer) blob = bundleFrame(buffer, index);
+    }
+    if (!blob) {
+      const response = await fetch(`/motion/hero/${String(index).padStart(3, '0')}.webp`, { signal });
+      if (!response.ok) throw new Error('Frame unavailable');
+      blob = await response.blob();
+    }
     if (typeof createImageBitmap === 'function') {
       try { return wrap(await createImageBitmap(blob, { resizeWidth: width })); }
       catch { return wrap(await createImageBitmap(blob)); }
@@ -48,7 +64,7 @@ export function createFrameDecoder() {
       try {
         const image = await new Promise<ImageBitmap>((resolve, reject) => {
           jobs.set(id, { resolve, reject }); signal.addEventListener('abort', abort, { once: true });
-          if (signal.aborted) abort(); else worker!.postMessage({ type: 'decode', id, index, width });
+          if (signal.aborted) abort(); else worker!.postMessage({ type: 'decode', id, index, width, bundleUrl });
         });
         return wrap(image);
       } catch (error) {
@@ -56,6 +72,6 @@ export function createFrameDecoder() {
         throw error;
       } finally { signal.removeEventListener('abort', abort); }
     },
-    dispose() { worker?.terminate(); worker = undefined; jobs.forEach(job => job.reject(new DOMException('Aborted', 'AbortError'))); jobs.clear(); },
+    dispose() { worker?.terminate(); worker = undefined; fallbackBundle = undefined; jobs.forEach(job => job.reject(new DOMException('Aborted', 'AbortError'))); jobs.clear(); },
   };
 }

@@ -1,6 +1,8 @@
 # Scroll performance measurements
 
-Measured 10 November 2026. Baseline: repository revision `31bc7a5`. After: this uncommitted frontend working tree. No Railway deployment was performed.
+Measured 10 November 2026. Baseline: repository revision `31bc7a5`. After: the frontend working tree subsequently committed as `2f5b944`. These measurements were local; no Railway deployment was performed by the profiling workflow. The later read-only live checks are recorded in [the final audit](../docs/FINAL-COMPLIANCE-AUDIT.md) and are not a deployed before/after performance measurement.
+
+The subsequent uncommitted CMS-media/contributor fixes preserve those worker/cache limits. Local functional tests verify all 75 painted poses forward and backward in both legacy and CMS-selected modes, plus one binary transfer/cache reuse. The optional CMS path adds bounded server-side assembly on its first request. The table below predates that path; it does not establish its cold-start latency, physical-device smoothness or production FPS. No new before/after performance measurement is claimed.
 
 ## Method and limits
 

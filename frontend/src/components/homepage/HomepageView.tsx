@@ -8,14 +8,18 @@ import { ScrollReveals } from './Motion';
 import { HeroMotion } from './HeroMotion';
 import { ScrollScene } from './ScrollScene';
 import { ProductVideo } from './ProductVideo';
+import { ContributorPopover } from './ContributorPopover';
+import { heroMediaSource, productVideoSource } from '@/lib/hero-media';
+import { legacyBodyVideo } from '@/lib/motion-media';
 import styles from './homepage.module.css';
 
 function ContentCard({ card, mediaFirst = true }: { card: Card; mediaFirst?: boolean }) {
+  const media = card.video ? <ProductVideo {...productVideoSource(card.video)}><CmsImage image={card.image} /></ProductVideo> : <CmsImage image={card.image} />;
   return <article className={styles.card}>
-    {mediaFirst && <CmsImage image={card.image} />}
+    {mediaFirst && media}
     <h3>{card.title}</h3>
     {card.body && <p>{card.body}</p>}
-    {!mediaFirst && <CmsImage image={card.image} />}
+    {!mediaFirst && media}
     <CmsImage image={card.secondaryImage} />
     {card.link && <CmsLink link={card.link} />}
   </article>;
@@ -50,7 +54,7 @@ export function HomepageView({ page }: { page: Homepage }) {
   return <Interactions form={<NotificationForm copy={page.notification} />} closeLabel={page.notification.closeLabel} anchorId={page.notification.anchorId}>
     <ScrollReveals />
     <main id="top">
-      <HeroMotion>
+      <HeroMotion bundleUrl={heroMediaSource(page.hero.animationFrames)?.bundleUrl}>
         {header}
         <CmsImage className={styles.heroImage} image={page.hero.image} eager />
         <div className={styles.heroCopy}>
@@ -78,7 +82,7 @@ export function HomepageView({ page }: { page: Homepage }) {
               <div className={styles.audiences}>{page.audiences.groups.map(card => <ContentCard key={card.id} card={card} />)}</div>
             </div>
           </div>
-          <ProductVideo clip="nib" className={styles.audienceImage}><CmsImage image={page.audiences.image} /></ProductVideo>
+          <ProductVideo {...productVideoSource(page.audiences.video, 'nib')} className={styles.audienceImage}><CmsImage image={page.audiences.image} /></ProductVideo>
         </>}
       </section>}
       {page.features && <section id={page.features.anchorId}>
@@ -106,8 +110,8 @@ export function HomepageView({ page }: { page: Homepage }) {
         {page.box.statement && <p className={styles.boxStatement} data-reveal>{page.box.statement}</p>}
       </section>}
       {!!page.details?.length && <section className={styles.details}>
-        {page.details.map((card, index) => <article key={card.id} className={styles.detailCard}>
-          {index === 3 ? <ProductVideo clip="body" loop><CmsImage image={card.image} /></ProductVideo> : <CmsImage image={card.image} />}
+        {page.details.map(card => <article key={card.id} className={styles.detailCard}>
+          {card.video || legacyBodyVideo(card.image?.desktop) ? <ProductVideo {...productVideoSource(card.video, legacyBodyVideo(card.image?.desktop) ? 'body' : undefined)}><CmsImage image={card.image} /></ProductVideo> : <CmsImage image={card.image} />}
           <h3>{card.title}</h3>{card.body && <p>{card.body}</p>}{card.link && <CmsLink link={card.link} />}
         </article>)}
       </section>}
@@ -129,9 +133,11 @@ export function HomepageView({ page }: { page: Homepage }) {
       {page.footer.year && <p>{page.footer.yearLabel && <span className={styles.label}>{page.footer.yearLabel}</span>}{page.footer.year}</p>}
       <div className={styles.credits}>
         {page.footer.copyright && <p>{page.footer.copyright}</p>}
-        {page.footer.builtBy && <p>{page.footer.builtBy}</p>}
+        {page.footer.contributors?.length ? <ContributorPopover label={page.footer.contributorsLabel || page.footer.builtBy || page.brand.name}
+          closeLabel={page.footer.contributorsCloseLabel || page.notification.closeLabel}>
+          {page.footer.contributors.map(link => <li key={link.id}><CmsLink link={link} /></li>)}
+        </ContributorPopover> : page.footer.builtBy && <p>{page.footer.builtBy}</p>}
         {page.footer.credits?.map(link => <CmsLink key={link.id} link={link} />)}
-        {page.footer.contributors?.map(link => <CmsLink key={link.id} link={link} />)}
       </div>
     </footer>
   </Interactions>;

@@ -1,0 +1,2198 @@
+{
+  "production": {
+    "desktop": {
+      "http": 200,
+      "xRobotsTag": "noindex, nofollow",
+      "title": "NŌTA | Writing Infrastructure for Modern Thinking",
+      "robots": [
+        "noindex, nofollow"
+      ],
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Smart pen\nfor real thinking",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "96.048px"
+        },
+        {
+          "tag": "H2",
+          "text": "Nota penSpecifications",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "100px"
+        },
+        {
+          "tag": "H3",
+          "text": "Writing System",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "18.72px"
+        },
+        {
+          "tag": "H3",
+          "text": "Capture Technology",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "18.72px"
+        },
+        {
+          "tag": "H3",
+          "text": "Digital Continuity",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "18.72px"
+        },
+        {
+          "tag": "H2",
+          "text": "Who it’s for:",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "13px"
+        },
+        {
+          "tag": "H3",
+          "text": "Students & Learners",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "22px"
+        },
+        {
+          "tag": "H3",
+          "text": "Creators, Designers & Architects",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "22px"
+        },
+        {
+          "tag": "H3",
+          "text": "Managers & Product Thinkers",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "22px"
+        },
+        {
+          "tag": "H2",
+          "text": "Works with\nsmart paper",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "150px"
+        },
+        {
+          "tag": "H3",
+          "text": "We use special paper\nwith a nearly invisible pattern",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "57.6px"
+        },
+        {
+          "tag": "H3",
+          "text": "Looks like paper.\nWorks like a system.",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "57.6px"
+        },
+        {
+          "tag": "H3",
+          "text": "No delays. No glitches.\nNo random effects.",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "57.6px"
+        },
+        {
+          "tag": "H3",
+          "text": "Everything you write is synced\nto your phone in real time",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "57.6px"
+        },
+        {
+          "tag": "H2",
+          "text": "Insidethe box",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "150px"
+        },
+        {
+          "tag": "H3",
+          "text": "A complete, ready-to-use set",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "22px"
+        },
+        {
+          "tag": "H3",
+          "text": "The NŌTA Smart Pen",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "22px"
+        },
+        {
+          "tag": "H3",
+          "text": "Charging Adapter",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "22px"
+        },
+        {
+          "tag": "H3",
+          "text": "Flush-fit precision cap",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "16px"
+        },
+        {
+          "tag": "H3",
+          "text": "Refined colors. Personal expression",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "16px"
+        },
+        {
+          "tag": "H3",
+          "text": "Durable metal nib, low-profile control button",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "16px"
+        },
+        {
+          "tag": "H3",
+          "text": "Aluminum body",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "16px"
+        },
+        {
+          "tag": "H2",
+          "text": "Navigation",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "13px"
+        },
+        {
+          "tag": "H2",
+          "text": "Stay ahead",
+          "visible": false,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "100px"
+        }
+      ],
+      "body": {
+        "font": "Inter, system-ui, sans-serif",
+        "background": "rgb(255, 255, 255)"
+      },
+      "links": [
+        {
+          "text": "Nōta",
+          "href": "#top"
+        },
+        {
+          "text": "SpecificationsSpecifications",
+          "href": "#specifications"
+        },
+        {
+          "text": "Who it’s forWho it’s for",
+          "href": "#audiences"
+        },
+        {
+          "text": "AboutAbout",
+          "href": "#about"
+        },
+        {
+          "text": "Inside the boxInside the box",
+          "href": "#inside-the-box"
+        },
+        {
+          "text": "Specifications",
+          "href": "#specifications"
+        },
+        {
+          "text": "Who it’s for",
+          "href": "#audiences"
+        },
+        {
+          "text": "About",
+          "href": "#about"
+        },
+        {
+          "text": "Inside the box",
+          "href": "#inside-the-box"
+        },
+        {
+          "text": "Made in Taptop",
+          "href": "https://taptop.pro/"
+        },
+        {
+          "text": "Designed by Alice",
+          "href": "https://www.behance.net/alicem"
+        },
+        {
+          "text": "& UPROCK Studio",
+          "href": "https://www.uprock.ru/"
+        },
+        {
+          "text": "Specifications",
+          "href": "#specifications"
+        },
+        {
+          "text": "Who it’s for",
+          "href": "#audiences"
+        },
+        {
+          "text": "About",
+          "href": "#about"
+        },
+        {
+          "text": "Inside the box",
+          "href": "#inside-the-box"
+        },
+        {
+          "text": "Made in Taptop",
+          "href": "https://taptop.pro/"
+        },
+        {
+          "text": "Designed by Alice",
+          "href": "https://www.behance.net/alicem"
+        },
+        {
+          "text": "& UPROCK Studio",
+          "href": "https://www.uprock.ru/"
+        }
+      ],
+      "height": 23532,
+      "images": [
+        {
+          "alt": "",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Silver smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Black smart pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Aluminum smart pen body",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Black smart notebook with an elastic band",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Open smart notebook",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Open notebook with handwritten notes and sketches",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Phone displaying synced handwritten notes",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Packaged NŌTA pen and smart notebook",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Silver smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "USB-C charging connection",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Flush-fit precision pen cap",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Blue smart pen and cap",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Low-profile pen control button",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Aluminum smart pen body",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Silver smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Black smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Blue smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Red smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Orange smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        }
+      ],
+      "videos": [
+        {
+          "readyState": 4,
+          "paused": true,
+          "muted": true
+        },
+        {
+          "readyState": 0,
+          "paused": true,
+          "muted": true
+        }
+      ],
+      "missingAnchors": [],
+      "unlabeledButtons": 0,
+      "canvas": [
+        {
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "interactions": {
+        "orderOpen": true,
+        "emailFocused": true,
+        "escapeDismissed": true,
+        "focusReturned": true,
+        "galleryArrow": {
+          "before": "3 / 5",
+          "after": "4 / 5",
+          "changed": true
+        },
+        "galleryControls": 2,
+        "responsive": [
+          {
+            "width": 320,
+            "documentWidth": 320,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "documentWidth": 390,
+            "overflow": false
+          },
+          {
+            "width": 600,
+            "documentWidth": 600,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "documentWidth": 768,
+            "overflow": false
+          },
+          {
+            "width": 900,
+            "documentWidth": 900,
+            "overflow": false
+          },
+          {
+            "width": 901,
+            "documentWidth": 901,
+            "overflow": false
+          },
+          {
+            "width": 1100,
+            "documentWidth": 1100,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "documentWidth": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1920,
+            "documentWidth": 1920,
+            "overflow": false
+          }
+        ],
+        "reducedMotion": {
+          "matches": true,
+          "heroHeight": 900,
+          "videosPaused": true
+        }
+      },
+      "errors": [],
+      "failures": [
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://surge-global-frontend-production.up.railway.app",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://surge-global-frontend-production.up.railway.app",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://surge-global-frontend-production.up.railway.app",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://surge-global-frontend-production.up.railway.app",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "badResponses": [],
+      "blockedWrites": 6
+    },
+    "mobile": {
+      "http": 200,
+      "xRobotsTag": "noindex, nofollow",
+      "title": "NŌTA | Writing Infrastructure for Modern Thinking",
+      "robots": [
+        "noindex, nofollow"
+      ],
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Smart pen\nfor real thinking",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "71.955px"
+        },
+        {
+          "tag": "H2",
+          "text": "Nota penSpecifications",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "64px"
+        },
+        {
+          "tag": "H3",
+          "text": "Writing System",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "18.72px"
+        },
+        {
+          "tag": "H3",
+          "text": "Capture Technology",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "18.72px"
+        },
+        {
+          "tag": "H3",
+          "text": "Digital Continuity",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "18.72px"
+        },
+        {
+          "tag": "H2",
+          "text": "Who it’s for:",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "13px"
+        },
+        {
+          "tag": "H3",
+          "text": "Students & Learners",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "22px"
+        },
+        {
+          "tag": "H3",
+          "text": "Creators, Designers & Architects",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "22px"
+        },
+        {
+          "tag": "H3",
+          "text": "Managers & Product Thinkers",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "22px"
+        },
+        {
+          "tag": "H2",
+          "text": "Works with\nsmart paper",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "80px"
+        },
+        {
+          "tag": "H3",
+          "text": "We use special paper\nwith a nearly invisible pattern",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "40px"
+        },
+        {
+          "tag": "H3",
+          "text": "Looks like paper.\nWorks like a system.",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "40px"
+        },
+        {
+          "tag": "H3",
+          "text": "No delays. No glitches.\nNo random effects.",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "40px"
+        },
+        {
+          "tag": "H3",
+          "text": "Everything you write is synced\nto your phone in real time",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "40px"
+        },
+        {
+          "tag": "H2",
+          "text": "Insidethe box",
+          "visible": true,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "100px"
+        },
+        {
+          "tag": "H3",
+          "text": "A complete, ready-to-use set",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "22px"
+        },
+        {
+          "tag": "H3",
+          "text": "The NŌTA Smart Pen",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "22px"
+        },
+        {
+          "tag": "H3",
+          "text": "Charging Adapter",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "22px"
+        },
+        {
+          "tag": "H3",
+          "text": "Flush-fit precision cap",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "16px"
+        },
+        {
+          "tag": "H3",
+          "text": "Refined colors. Personal expression",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "16px"
+        },
+        {
+          "tag": "H3",
+          "text": "Durable metal nib, low-profile control button",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "16px"
+        },
+        {
+          "tag": "H3",
+          "text": "Aluminum body",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "16px"
+        },
+        {
+          "tag": "H2",
+          "text": "Navigation",
+          "visible": true,
+          "font": "Inter, system-ui, sans-serif",
+          "size": "13px"
+        },
+        {
+          "tag": "H2",
+          "text": "Stay ahead",
+          "visible": false,
+          "font": "\"Instrument Serif\", Georgia, serif",
+          "size": "64px"
+        }
+      ],
+      "body": {
+        "font": "Inter, system-ui, sans-serif",
+        "background": "rgb(255, 255, 255)"
+      },
+      "links": [
+        {
+          "text": "Nōta",
+          "href": "#top"
+        },
+        {
+          "text": "SpecificationsSpecifications",
+          "href": "#specifications"
+        },
+        {
+          "text": "Who it’s forWho it’s for",
+          "href": "#audiences"
+        },
+        {
+          "text": "AboutAbout",
+          "href": "#about"
+        },
+        {
+          "text": "Inside the boxInside the box",
+          "href": "#inside-the-box"
+        },
+        {
+          "text": "Specifications",
+          "href": "#specifications"
+        },
+        {
+          "text": "Who it’s for",
+          "href": "#audiences"
+        },
+        {
+          "text": "About",
+          "href": "#about"
+        },
+        {
+          "text": "Inside the box",
+          "href": "#inside-the-box"
+        },
+        {
+          "text": "Made in Taptop",
+          "href": "https://taptop.pro/"
+        },
+        {
+          "text": "Designed by Alice",
+          "href": "https://www.behance.net/alicem"
+        },
+        {
+          "text": "& UPROCK Studio",
+          "href": "https://www.uprock.ru/"
+        },
+        {
+          "text": "Specifications",
+          "href": "#specifications"
+        },
+        {
+          "text": "Who it’s for",
+          "href": "#audiences"
+        },
+        {
+          "text": "About",
+          "href": "#about"
+        },
+        {
+          "text": "Inside the box",
+          "href": "#inside-the-box"
+        },
+        {
+          "text": "Made in Taptop",
+          "href": "https://taptop.pro/"
+        },
+        {
+          "text": "Designed by Alice",
+          "href": "https://www.behance.net/alicem"
+        },
+        {
+          "text": "& UPROCK Studio",
+          "href": "https://www.uprock.ru/"
+        }
+      ],
+      "height": 12195,
+      "images": [
+        {
+          "alt": "",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Silver smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Black smart pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Aluminum smart pen body",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Black smart notebook with an elastic band",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Open smart notebook",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Open notebook with handwritten notes and sketches",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Phone displaying synced handwritten notes",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Packaged NŌTA pen and smart notebook",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Silver smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "USB-C charging connection",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Flush-fit precision pen cap",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Blue smart pen and cap",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Low-profile pen control button",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Aluminum smart pen body",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Silver smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Black smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Blue smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Red smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "Orange smart fountain pen",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        },
+        {
+          "alt": "",
+          "loaded": true,
+          "origin": "https://surge-strapi-media-qbux6u.t3.storageapi.dev"
+        }
+      ],
+      "videos": [
+        {
+          "readyState": 0,
+          "paused": true,
+          "muted": true
+        },
+        {
+          "readyState": 0,
+          "paused": true,
+          "muted": true
+        }
+      ],
+      "missingAnchors": [],
+      "unlabeledButtons": 0,
+      "canvas": [
+        {
+          "width": 300,
+          "height": 150
+        }
+      ],
+      "interactions": {
+        "menuOpen": true,
+        "menuEscape": true,
+        "orderOpen": true,
+        "emailFocused": true,
+        "escapeDismissed": true,
+        "focusReturned": true,
+        "galleryArrow": {
+          "before": "1 / 5",
+          "after": "2 / 5",
+          "changed": true
+        },
+        "galleryControls": 2,
+        "responsive": [],
+        "reducedMotion": {
+          "matches": true,
+          "heroHeight": 844,
+          "videosPaused": true
+        }
+      },
+      "errors": [],
+      "failures": [
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://surge-global-frontend-production.up.railway.app",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://surge-global-frontend-production.up.railway.app",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://surge-global-frontend-production.up.railway.app",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://surge-global-frontend-production.up.railway.app",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "badResponses": [],
+      "blockedWrites": 6
+    }
+  },
+  "reference": {
+    "desktop": {
+      "http": 200,
+      "title": "NŌTA | Writing Infrastructure for Modern Thinking",
+      "robots": [
+        "all"
+      ],
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Smart pen",
+          "visible": true,
+          "font": "\"Instrument Serif\"",
+          "size": "96.048px"
+        },
+        {
+          "tag": "H1",
+          "text": "for real thinking",
+          "visible": true,
+          "font": "\"Instrument Serif\"",
+          "size": "96.048px"
+        },
+        {
+          "tag": "H2",
+          "text": "Nota pen",
+          "visible": true,
+          "font": "\"Instrument Serif\"",
+          "size": "96.048px"
+        },
+        {
+          "tag": "H2",
+          "text": "Specifications",
+          "visible": true,
+          "font": "\"Instrument Serif\"",
+          "size": "96.048px"
+        },
+        {
+          "tag": "H3",
+          "text": "Writing System",
+          "visible": true,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "Capture Technology",
+          "visible": true,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "Digital Continuity",
+          "visible": true,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H2",
+          "text": "Who it's for:",
+          "visible": true,
+          "font": "Inter",
+          "size": "15.984px"
+        },
+        {
+          "tag": "H3",
+          "text": "Students & Learners",
+          "visible": true,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "Creators, Designers & Architects",
+          "visible": true,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "Managers & Product Thinkers",
+          "visible": true,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "For the pen, it's a precise map",
+          "visible": true,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H2",
+          "text": "Works with",
+          "visible": true,
+          "font": "\"Instrument Serif\"",
+          "size": "150.048px"
+        },
+        {
+          "tag": "H2",
+          "text": "smart paper",
+          "visible": true,
+          "font": "\"Instrument Serif\"",
+          "size": "150.048px"
+        },
+        {
+          "tag": "H2",
+          "text": "Insidethe box",
+          "visible": true,
+          "font": "\"Instrument Serif\"",
+          "size": "150.048px"
+        },
+        {
+          "tag": "H3",
+          "text": "A complete, ready-to-use set",
+          "visible": true,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "The NŌTA Smart Pen",
+          "visible": true,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "Charging Adapter",
+          "visible": true,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H2",
+          "text": "Nota pen",
+          "visible": false,
+          "font": "\"Instrument Serif\"",
+          "size": "96.048px"
+        },
+        {
+          "tag": "H2",
+          "text": "Specifications",
+          "visible": false,
+          "font": "\"Instrument Serif\"",
+          "size": "96.048px"
+        },
+        {
+          "tag": "H3",
+          "text": "Writing System",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "Capture Technology",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "Digital Continuity",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H2",
+          "text": "Who it's for:",
+          "visible": false,
+          "font": "Inter",
+          "size": "15.984px"
+        },
+        {
+          "tag": "H3",
+          "text": "Students & Learners",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "Creators, Designers & Architects",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "Managers & Product Thinkers",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H2",
+          "text": "Works with",
+          "visible": false,
+          "font": "\"Instrument Serif\"",
+          "size": "150.048px"
+        },
+        {
+          "tag": "H2",
+          "text": "smart paper",
+          "visible": false,
+          "font": "\"Instrument Serif\"",
+          "size": "150.048px"
+        },
+        {
+          "tag": "H3",
+          "text": "For the pen, it's a precise map",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "For you, it’s just a blank sheet",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "AI-powered structure",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "Your notes. Already there.",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H2",
+          "text": "Insidethe box",
+          "visible": false,
+          "font": "\"Instrument Serif\"",
+          "size": "150.048px"
+        },
+        {
+          "tag": "H3",
+          "text": "A complete, ready-to-use set",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "The NŌTA Smart Pen",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H3",
+          "text": "Charging Adapter",
+          "visible": false,
+          "font": "Inter",
+          "size": "22.032px"
+        },
+        {
+          "tag": "H2",
+          "text": "Navigation",
+          "visible": true,
+          "font": "Inter",
+          "size": "13.968px"
+        },
+        {
+          "tag": "H3",
+          "text": "Year",
+          "visible": true,
+          "font": "Inter",
+          "size": "13.968px"
+        }
+      ],
+      "body": {
+        "font": "Arial, Helvetica, sans-serif",
+        "background": "rgb(255, 255, 255)"
+      },
+      "links": [
+        {
+          "text": "Alexandra Kazimirskaya",
+          "href": "https://telegram.me/lunary_me"
+        },
+        {
+          "text": "Daria Zubareva",
+          "href": "https://telegram.me/mi_shunia"
+        },
+        {
+          "text": "Olga Kopyeva",
+          "href": "https://telegram.me/imkopyova"
+        },
+        {
+          "text": "Stefania Orlova",
+          "href": "https://telegram.me/whybitchcry"
+        },
+        {
+          "text": "Dobrinya  Karepin",
+          "href": "https://telegram.me/donkarepin"
+        },
+        {
+          "text": "Maya Melnichuk",
+          "href": "https://telegram.me/MYaroslavovna"
+        },
+        {
+          "text": "Valeria Yalova-Chernova",
+          "href": "https://telegram.me/Yalova_Valeriya"
+        },
+        {
+          "text": "Natalia Borovkova",
+          "href": "https://telegram.me/NatalieMeribel"
+        },
+        {
+          "text": "Anastasia Voronova",
+          "href": "https://telegram.me/Anastasia_coin"
+        },
+        {
+          "text": "",
+          "href": "/main"
+        },
+        {
+          "text": "Specifications",
+          "href": "#i9uqhe1cp_0"
+        },
+        {
+          "text": "Who it's for",
+          "href": "#icu3mt31j_0"
+        },
+        {
+          "text": "About",
+          "href": "#ixv7fgfun_0"
+        },
+        {
+          "text": "Inside the box",
+          "href": "#ipavj5rd0_0"
+        },
+        {
+          "text": "Designed by Alice",
+          "href": "https://www.behance.net/alicem"
+        },
+        {
+          "text": "& UPROCK Studio",
+          "href": "https://www.uprock.ru/"
+        },
+        {
+          "text": "Made in Taptop",
+          "href": "https://taptop.pro/"
+        },
+        {
+          "text": "",
+          "href": "/main"
+        },
+        {
+          "text": "Specifications",
+          "href": "#i34o078vy_0"
+        },
+        {
+          "text": "Who it's for",
+          "href": "#i2hggnt58_0"
+        },
+        {
+          "text": "About",
+          "href": "#i0oeetgkk_0"
+        },
+        {
+          "text": "Inside the box",
+          "href": "#iyv5tgngp_0"
+        },
+        {
+          "text": "Specifications",
+          "href": "#i34o078vy_0"
+        },
+        {
+          "text": "Who it's for",
+          "href": "#i2hggnt58_0"
+        },
+        {
+          "text": "About",
+          "href": "#i0oeetgkk_0"
+        },
+        {
+          "text": "Inside the box",
+          "href": "#iyv5tgngp_0"
+        },
+        {
+          "text": "Specifications",
+          "href": "#i9uqhe1cp_0"
+        },
+        {
+          "text": "Who it's for",
+          "href": "#icu3mt31j_0"
+        },
+        {
+          "text": "About",
+          "href": "#ixv7fgfun_0"
+        },
+        {
+          "text": "Inside the box",
+          "href": "#ipavj5rd0_0"
+        },
+        {
+          "text": "Made in Taptop",
+          "href": "https://taptop.pro/"
+        },
+        {
+          "text": "Designed by Alice",
+          "href": "https://www.behance.net/alicem"
+        },
+        {
+          "text": "& UPROCK Studio",
+          "href": "https://www.uprock.ru/"
+        }
+      ],
+      "height": 24306,
+      "images": [
+        {
+          "alt": "logo",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Black smart pen",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Phone displaying synced handwritten notes from the notebook",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Open notebook with handwritten notes and sketches",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Open smart notebook",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Black smart notebook with an elastic band",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Silver smart fountain pen",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Black smart fountain pen",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Blue smart fountain pen",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Red smart fountain pen",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Orange smart fountain pen",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Ellipse 6750",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        }
+      ],
+      "videos": [
+        {
+          "readyState": 4,
+          "paused": true,
+          "muted": true
+        },
+        {
+          "readyState": 4,
+          "paused": true,
+          "muted": true
+        },
+        {
+          "readyState": 4,
+          "paused": true,
+          "muted": true
+        },
+        {
+          "readyState": 4,
+          "paused": true,
+          "muted": true
+        }
+      ],
+      "missingAnchors": [],
+      "unlabeledButtons": 8,
+      "canvas": [],
+      "interactions": {},
+      "errors": [
+        "Failed to fetch",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #423; visit https://reactjs.org/docs/error-decoder.html?invariant=423 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Failed to fetch"
+      ],
+      "failures": [
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://counter.megagroup.ru",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://id.vk.ru",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://id.vk.ru",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://smartcaptcha.cloud.yandex.ru",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://mc.yandex.ru",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://yandex.ru",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        }
+      ],
+      "badResponses": [
+        {
+          "status": 499,
+          "url": "https://counter.megagroup.ru/loader.js"
+        },
+        {
+          "status": 499,
+          "url": "https://mc.yandex.ru/metrika/watch.js"
+        }
+      ],
+      "blockedWrites": 12
+    },
+    "mobile": {
+      "http": 200,
+      "title": "NŌTA | Writing Infrastructure for Modern Thinking",
+      "robots": [
+        "all"
+      ],
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Smart pen",
+          "visible": false,
+          "font": "\"Instrument Serif\"",
+          "size": "73.125px"
+        },
+        {
+          "tag": "H1",
+          "text": "for real thinking",
+          "visible": false,
+          "font": "\"Instrument Serif\"",
+          "size": "73.125px"
+        },
+        {
+          "tag": "H2",
+          "text": "Nota pen",
+          "visible": false,
+          "font": "\"Instrument Serif\"",
+          "size": "73.125px"
+        },
+        {
+          "tag": "H2",
+          "text": "Specifications",
+          "visible": false,
+          "font": "\"Instrument Serif\"",
+          "size": "73.125px"
+        },
+        {
+          "tag": "H3",
+          "text": "Writing System",
+          "visible": false,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "Capture Technology",
+          "visible": false,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "Digital Continuity",
+          "visible": false,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H2",
+          "text": "Who it's for:",
+          "visible": false,
+          "font": "Inter",
+          "size": "17.082px"
+        },
+        {
+          "tag": "H3",
+          "text": "Students & Learners",
+          "visible": false,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "Creators, Designers & Architects",
+          "visible": false,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "Managers & Product Thinkers",
+          "visible": false,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "For the pen, it's a precise map",
+          "visible": false,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H2",
+          "text": "Works with",
+          "visible": false,
+          "font": "\"Instrument Serif\"",
+          "size": "73.125px"
+        },
+        {
+          "tag": "H2",
+          "text": "smart paper",
+          "visible": false,
+          "font": "\"Instrument Serif\"",
+          "size": "73.125px"
+        },
+        {
+          "tag": "H2",
+          "text": "Insidethe box",
+          "visible": false,
+          "font": "\"Instrument Serif\"",
+          "size": "73.125px"
+        },
+        {
+          "tag": "H3",
+          "text": "A complete, ready-to-use set",
+          "visible": false,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "The NŌTA Smart Pen",
+          "visible": false,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "Charging Adapter",
+          "visible": false,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H2",
+          "text": "Nota pen",
+          "visible": true,
+          "font": "\"Instrument Serif\"",
+          "size": "73.125px"
+        },
+        {
+          "tag": "H2",
+          "text": "Specifications",
+          "visible": true,
+          "font": "\"Instrument Serif\"",
+          "size": "73.125px"
+        },
+        {
+          "tag": "H3",
+          "text": "Writing System",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "Capture Technology",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "Digital Continuity",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H2",
+          "text": "Who it's for:",
+          "visible": true,
+          "font": "Inter",
+          "size": "17.082px"
+        },
+        {
+          "tag": "H3",
+          "text": "Students & Learners",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "Creators, Designers & Architects",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "Managers & Product Thinkers",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H2",
+          "text": "Works with",
+          "visible": true,
+          "font": "\"Instrument Serif\"",
+          "size": "73.125px"
+        },
+        {
+          "tag": "H2",
+          "text": "smart paper",
+          "visible": true,
+          "font": "\"Instrument Serif\"",
+          "size": "73.125px"
+        },
+        {
+          "tag": "H3",
+          "text": "For the pen, it's a precise map",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "For you, it’s just a blank sheet",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "AI-powered structure",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "Your notes. Already there.",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H2",
+          "text": "Insidethe box",
+          "visible": true,
+          "font": "\"Instrument Serif\"",
+          "size": "73.125px"
+        },
+        {
+          "tag": "H3",
+          "text": "A complete, ready-to-use set",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "The NŌTA Smart Pen",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H3",
+          "text": "Charging Adapter",
+          "visible": true,
+          "font": "Inter",
+          "size": "21.957px"
+        },
+        {
+          "tag": "H2",
+          "text": "Navigation",
+          "visible": true,
+          "font": "Inter",
+          "size": "17.082px"
+        },
+        {
+          "tag": "H3",
+          "text": "Year",
+          "visible": true,
+          "font": "Inter",
+          "size": "17.082px"
+        }
+      ],
+      "body": {
+        "font": "Arial, Helvetica, sans-serif",
+        "background": "rgb(255, 255, 255)"
+      },
+      "links": [
+        {
+          "text": "Alexandra Kazimirskaya",
+          "href": "https://telegram.me/lunary_me"
+        },
+        {
+          "text": "Daria Zubareva",
+          "href": "https://telegram.me/mi_shunia"
+        },
+        {
+          "text": "Olga Kopyeva",
+          "href": "https://telegram.me/imkopyova"
+        },
+        {
+          "text": "Stefania Orlova",
+          "href": "https://telegram.me/whybitchcry"
+        },
+        {
+          "text": "Dobrinya  Karepin",
+          "href": "https://telegram.me/donkarepin"
+        },
+        {
+          "text": "Maya Melnichuk",
+          "href": "https://telegram.me/MYaroslavovna"
+        },
+        {
+          "text": "Valeria Yalova-Chernova",
+          "href": "https://telegram.me/Yalova_Valeriya"
+        },
+        {
+          "text": "Natalia Borovkova",
+          "href": "https://telegram.me/NatalieMeribel"
+        },
+        {
+          "text": "Anastasia Voronova",
+          "href": "https://telegram.me/Anastasia_coin"
+        },
+        {
+          "text": "",
+          "href": "/main"
+        },
+        {
+          "text": "Specifications",
+          "href": "#i9uqhe1cp_0"
+        },
+        {
+          "text": "Who it's for",
+          "href": "#icu3mt31j_0"
+        },
+        {
+          "text": "About",
+          "href": "#ixv7fgfun_0"
+        },
+        {
+          "text": "Inside the box",
+          "href": "#ipavj5rd0_0"
+        },
+        {
+          "text": "Designed by Alice",
+          "href": "https://www.behance.net/alicem"
+        },
+        {
+          "text": "& UPROCK Studio",
+          "href": "https://www.uprock.ru/"
+        },
+        {
+          "text": "Made in Taptop",
+          "href": "https://taptop.pro/"
+        },
+        {
+          "text": "",
+          "href": "/main"
+        },
+        {
+          "text": "Specifications",
+          "href": "#i34o078vy_0"
+        },
+        {
+          "text": "Who it's for",
+          "href": "#i2hggnt58_0"
+        },
+        {
+          "text": "About",
+          "href": "#i0oeetgkk_0"
+        },
+        {
+          "text": "Inside the box",
+          "href": "#iyv5tgngp_0"
+        },
+        {
+          "text": "Specifications",
+          "href": "#i34o078vy_0"
+        },
+        {
+          "text": "Who it's for",
+          "href": "#i2hggnt58_0"
+        },
+        {
+          "text": "About",
+          "href": "#i0oeetgkk_0"
+        },
+        {
+          "text": "Inside the box",
+          "href": "#iyv5tgngp_0"
+        },
+        {
+          "text": "Specifications",
+          "href": "#i9uqhe1cp_0"
+        },
+        {
+          "text": "Who it's for",
+          "href": "#icu3mt31j_0"
+        },
+        {
+          "text": "About",
+          "href": "#ixv7fgfun_0"
+        },
+        {
+          "text": "Inside the box",
+          "href": "#ipavj5rd0_0"
+        },
+        {
+          "text": "Made in Taptop",
+          "href": "https://taptop.pro/"
+        },
+        {
+          "text": "Designed by Alice",
+          "href": "https://www.behance.net/alicem"
+        },
+        {
+          "text": "& UPROCK Studio",
+          "href": "https://www.uprock.ru/"
+        }
+      ],
+      "height": 12888,
+      "images": [
+        {
+          "alt": "popup__order-img320",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Nota_hero image adaptive",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "scene2-adaptive480-ezgif.com-png-to-webp-converter",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "4.1 block - mobile 1",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "4.1 block - mobile 2",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "4.1 block - mobile 4",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "4.1 block - mobile 3",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Silver smart fountain pen",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Black smart fountain pen",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Blue smart fountain pen",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Red smart fountain pen",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Orange smart fountain pen",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        },
+        {
+          "alt": "Ellipse 6750",
+          "loaded": true,
+          "origin": "https://nota.uprock.pro"
+        }
+      ],
+      "videos": [
+        {
+          "readyState": 4,
+          "paused": true,
+          "muted": true
+        },
+        {
+          "readyState": 4,
+          "paused": true,
+          "muted": true
+        },
+        {
+          "readyState": 4,
+          "paused": true,
+          "muted": true
+        },
+        {
+          "readyState": 4,
+          "paused": true,
+          "muted": true
+        }
+      ],
+      "missingAnchors": [],
+      "unlabeledButtons": 8,
+      "canvas": [],
+      "interactions": {},
+      "errors": [
+        "Failed to fetch"
+      ],
+      "failures": [
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://gc.kis.v2.scr.kaspersky-labs.com",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://id.vk.ru",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://id.vk.ru",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "origin": "https://counter.megagroup.ru",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://nota.uprock.pro",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "origin": "https://smartcaptcha.cloud.yandex.ru",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "badResponses": [
+        {
+          "status": 499,
+          "url": "https://counter.megagroup.ru/loader.js"
+        }
+      ],
+      "blockedWrites": 6
+    }
+  }
+}

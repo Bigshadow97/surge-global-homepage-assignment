@@ -2,7 +2,7 @@
 
 Latest scroll optimization measurements, bottlenecks, limits and reproduction commands: [PERFORMANCE.md](PERFORMANCE.md). The 75-frame artwork is unchanged; production builds now generate its encoded transfer bundle automatically.
 
-Frontend-only changes; server-side CMS reads, dynamic content, submission routes, SEO/noindex, backend, service configuration and environment files are preserved. No deployment, commit or push was performed for this pass.
+Historical frontend reconstruction notes below are preserved. The subsequent final fixes add optional Strapi media fields and a server-side binary delivery route; current scope/validation is documented in the [root README](../README.md#cms-animation-media-and-final-fixes). Existing dynamic reads, forms, noindex, Railway configuration and environment files are preserved. No deployment, commit or push was performed.
 
 ## Reference inspection and motion assets
 
@@ -15,7 +15,7 @@ Reference footage is reused as decorative motion:
 - `public/motion/nib.mp4` (3,057,902 bytes): [original nib clip](https://nota.uprock.pro/f/25824d842058045cd73c3feba327dd09_1920.mp4), audience section, plays on visibility.
 - `public/motion/body.mp4` (3,275,760 bytes): [original body clip](https://nota.uprock.pro/f/7b66fa812d04f9c7075f91ef42d4dd53_1920.mp4), product detail, loops with an accessible pause control.
 
-These are frontend design assets and ship with the application; they are not added to Strapi or S3 in this change. Editorial copy, navigation, pricing, forms, cards, captions, SEO and still-image fallbacks continue to use existing CMS data. Changing the static motion artwork itself requires changing these frontend assets; it is not a new CMS-editable field. Existing reference image reuse remains limited to this interview assignment.
+These assets ship as backward-compatible fallbacks. The final fixes add CMS-selected `hero.animationFrames` and reusable product-video fields; editors can replace active media after publishing without a frontend code deployment. The same binary format/worker/cache limits remain. Nothing automatically uploads these assets to Strapi/S3 or edits existing production content. Existing reference image reuse remains limited to this interview assignment.
 
 ## Behaviour and performance
 
@@ -44,7 +44,7 @@ The final build also started locally in production mode: packaged first/last fra
 
 Browser QA used a temporary, removed frontend fixture of the existing committed seed content because local Strapi was unavailable. Its media requests were intercepted only in the test browser; no environment variable, CMS service or production data was changed. Actual production content was not replaced with fixtures in the application. Tests passed for frame advancement, modal open/Escape, mobile navigation/anchor closing, feature controls, gallery thumbnails/keyboard controls, email validation without sending submissions, video lazy loading/offscreen pausing, reduced-motion network behaviour and no horizontal overflow at 320/390/768/1440px. No browser runtime errors occurred. The unavailable-CMS fallback was also observed on the ordinary local homepage.
 
-Remaining differences: exact original scroll durations, stagger/character-reveal timing, image crops and every intermediate responsive state are not pixel-perfect or exhaustively verified. The available CMS mobile images differ from some reference-specific portrait feature assets. No 3D mesh was found/required for the observed hero: the supplied raster animation is the fidelity source. No live deployment or production CMS connectivity test of this new frontend build is claimed. Compare the next approved deployment against the original again before claiming final visual fidelity.
+Remaining differences: exact original scroll durations, stagger/character-reveal timing, image crops and every intermediate responsive state are not pixel-perfect or exhaustively verified. The available CMS mobile images differ from some reference-specific portrait feature assets. No 3D mesh was found/required for the observed hero: the supplied raster animation is the fidelity source. The [final audit](../docs/FINAL-COMPLIANCE-AUDIT.md) verifies the live homepage, image delivery and forward/reverse scroll poses read-only; it does not verify production CMS writes, the Railway deployment SHA or physical-device frame rates.
 
 ## Animation debugging follow-up
 

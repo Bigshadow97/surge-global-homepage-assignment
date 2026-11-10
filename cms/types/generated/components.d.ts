@@ -11,6 +11,7 @@ export interface ContentCard extends Struct.ComponentSchema {
     link: Schema.Attribute.Component<'shared.link', false>;
     secondaryImage: Schema.Attribute.Component<'shared.image', false>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+    video: Schema.Attribute.Component<'shared.product-video', false>;
   };
 }
 
@@ -98,6 +99,8 @@ export interface LayoutFooter extends Struct.ComponentSchema {
   attributes: {
     builtBy: Schema.Attribute.String;
     contributors: Schema.Attribute.Component<'shared.link', true>;
+    contributorsCloseLabel: Schema.Attribute.String;
+    contributorsLabel: Schema.Attribute.String;
     copyright: Schema.Attribute.String;
     credits: Schema.Attribute.Component<'shared.link', true>;
     navigationLabel: Schema.Attribute.String & Schema.Attribute.Required;
@@ -140,6 +143,7 @@ export interface SectionsAudiences extends Struct.ComponentSchema {
     image: Schema.Attribute.Component<'shared.image', false>;
     introduction: Schema.Attribute.Text;
     label: Schema.Attribute.String & Schema.Attribute.Required;
+    video: Schema.Attribute.Component<'shared.product-video', false>;
   };
 }
 
@@ -192,9 +196,11 @@ export interface SectionsGallery extends Struct.ComponentSchema {
 export interface SectionsHero extends Struct.ComponentSchema {
   collectionName: 'components_sections_hero';
   info: {
+    description: 'Optional animationFrames: select 75 WebP files named 000.webp through 074.webp (under 2 MiB total). Empty uses the existing reference sequence.';
     displayName: 'Hero';
   };
   attributes: {
+    animationFrames: Schema.Attribute.Media<'images', true>;
     eyebrow: Schema.Attribute.String;
     image: Schema.Attribute.Component<'shared.image', false>;
     link: Schema.Attribute.Component<'shared.link', false>;
@@ -276,6 +282,23 @@ export interface SharedLink extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedProductVideo extends Struct.ComponentSchema {
+  collectionName: 'components_shared_product_videos';
+  info: {
+    description: 'Optional override. Disable to show only the CMS image; assign a video to replace legacy footage.';
+    displayName: 'Product video';
+  };
+  attributes: {
+    enabled: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    file: Schema.Attribute.Media<'videos'>;
+    loop: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    pauseLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Pause product animation'>;
+    playLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Play product animation'>;
+  };
+}
+
 export interface SharedSeo extends Struct.ComponentSchema {
   collectionName: 'components_shared_seo';
   info: {
@@ -312,6 +335,7 @@ declare module '@strapi/strapi' {
       'shared.brand': SharedBrand;
       'shared.image': SharedImage;
       'shared.link': SharedLink;
+      'shared.product-video': SharedProductVideo;
       'shared.seo': SharedSeo;
     }
   }

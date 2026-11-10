@@ -7,14 +7,14 @@ import { observeScrollScene } from '@/lib/observe-scroll-scene';
 import { createFrameDecoder } from '@/lib/frame-decoder';
 
 const FRAME_COUNT = 75;
-export function HeroMotion({ children }: { children: ReactNode }) {
+export function HeroMotion({ children, bundleUrl }: { children: ReactNode; bundleUrl?: string }) {
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const element = root.current, surface = canvas.current;
     const context = surface?.getContext('2d', { alpha: false });
     if (!element || !surface || !context) return;
-    const decoder = createFrameDecoder();
+    const decoder = createFrameDecoder(bundleUrl);
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
     const wipeSurface = element.querySelector<HTMLElement>('[data-hero-wipe]');
     let lastRequest = -1, lastWipe = -1, wasVisible = false, enabled = true;
@@ -52,7 +52,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
       wasVisible = true;
     }, true);
     return () => { stop(); player.dispose(); decoder.dispose(); };
-  }, []);
+  }, [bundleUrl]);
   return <section ref={root} className={styles.hero} aria-labelledby="hero-title">
     <div className={styles.heroStage}><div className={styles.heroCanvas} aria-hidden="true"><canvas ref={canvas} /></div>{children}<div className={styles.heroWipe} data-hero-wipe aria-hidden="true">
       {Array.from({ length: 6 }, (_, index) => <span key={index} style={{ '--wipe-delay': String(index * .025) } as React.CSSProperties} />)}

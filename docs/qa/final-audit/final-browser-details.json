@@ -1,0 +1,188 @@
+{
+  "reference": {
+    "orderOpened": true,
+    "mobileControls": [
+      {
+        "tag": "A",
+        "text": "",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "Specifications",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "Who it's for",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "About",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "Inside the box",
+        "label": null
+      },
+      {
+        "tag": "DIV",
+        "text": "Order\n\n\nNota One\n\n\n\n$300",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "Designed by Alice",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "& UPROCK Studio",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "Made in Taptop",
+        "label": null
+      },
+      {
+        "tag": "DIV",
+        "text": "Builded by NōtaTeam",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "label": null
+      },
+      {
+        "tag": "DIV",
+        "text": "",
+        "label": null
+      },
+      {
+        "tag": "DIV",
+        "text": "",
+        "label": null
+      },
+      {
+        "tag": "DIV",
+        "text": "",
+        "label": null
+      },
+      {
+        "tag": "DIV",
+        "text": "",
+        "label": null
+      },
+      {
+        "tag": "DIV",
+        "text": "",
+        "label": null
+      },
+      {
+        "tag": "DIV",
+        "text": "",
+        "label": null
+      },
+      {
+        "tag": "DIV",
+        "text": "",
+        "label": null
+      },
+      {
+        "tag": "DIV",
+        "text": "",
+        "label": null
+      },
+      {
+        "tag": "DIV",
+        "text": "",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "Specifications",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "Who it's for",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "About",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "Inside the box",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "Made in Taptop",
+        "label": null
+      },
+      {
+        "tag": "DIV",
+        "text": "Builded by NōtaTeam",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "Designed by Alice",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "& UPROCK Studio",
+        "label": null
+      },
+      {
+        "tag": "A",
+        "text": "Made in Taptop",
+        "label": null
+      }
+    ]
+  },
+  "production": {
+    "media": [
+      {
+        "signed": true,
+        "expires": "900"
+      },
+      {
+        "signed": true,
+        "expires": "900"
+      },
+      {
+        "signed": true,
+        "expires": "900"
+      }
+    ],
+    "videos": [
+      {
+        "index": 0,
+        "readyState": 4,
+        "paused": false,
+        "duration": 5.066667,
+        "error": null
+      },
+      {
+        "index": 1,
+        "readyState": 4,
+        "paused": false,
+        "duration": 5.2,
+        "error": null
+      }
+    ],
+    "featureArrow": {
+      "before": "3 / 4",
+      "after": "4 / 4"
+    }
+  }
+}

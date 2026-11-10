@@ -2,7 +2,9 @@
 
 An original, CMS-driven reconstruction of the [NŌTA homepage](https://nota.uprock.pro/), limited to the interview assignment. The design and reference imagery belong to their original creators. The site is deliberately **noindex/nofollow** and must be taken down when the interview round closes.
 
-**Current status:** implementation and local verification complete; Railway configuration and submission material prepared. Private GitHub repository: [Bigshadow97/surge-global-homepage-assignment](https://github.com/Bigshadow97/surge-global-homepage-assignment), branch `codex/complete-homepage-assignment`. No live deployment is claimed. External storage credentials, Railway account access, billing approval and production verification remain manual.
+**Current status:** the [live frontend](https://surge-global-frontend-production.up.railway.app/) was verified read-only on 10 November 2026: HTTP 200, CMS images, working scroll frames and `noindex, nofollow`. Private GitHub repository: [Bigshadow97/surge-global-homepage-assignment](https://github.com/Bigshadow97/surge-global-homepage-assignment), branch `codex/complete-homepage-assignment`, audited source commit `2f5b944`. Production writes, reviewer accounts/access, the recording and Railway persistence evidence still require verification. See the [final compliance audit](docs/FINAL-COMPLIANCE-AUDIT.md) before submitting; the reported production commit has not been independently confirmed in Railway.
+
+**Uncommitted local follow-up:** contributor dialog, CMS-selected animation media, reorder-safe product video and notification contrast fixes are implemented and locally verified. They are **not deployed**. Existing production content can retain its current assets without a data backfill. See [CMS animation media and final fixes](#cms-animation-media-and-final-fixes).
 
 ## Progress
 
@@ -13,13 +15,15 @@ An original, CMS-driven reconstruction of the [NŌTA homepage](https://nota.upro
 - [x] Local TypeScript/build, API and browser verification.
 - [x] Separate Railway service configurations, S3-compatible media integration and production environment drafts.
 - [x] README, recording script and submission checklist prepared.
-- [x] Private GitHub repository created; source prepared for publication.
-- [ ] Railway provisioning/deployment and live persistence verification.
+- [x] Private GitHub repository created; remote branch verified at `2f5b944`.
+- [x] Live frontend availability, image delivery and noindex verified read-only.
+- [x] Local final fixes: contributor dialog, optional CMS motion/video fields, contrast and compatibility tests.
+- [ ] Railway runtime settings, production form/publishing and redeploy-persistence verification.
 - [ ] Reviewer accounts, actual recording and final URLs delivered.
 
 Original findings are preserved in [Phase 1–3 notes](docs/phase-1-to-3-notes.md); the unchanged reference screenshots remain in [docs/reference](docs/reference/). `assignment.pdf` is the primary requirements source.
 
-Local visual QA evidence: [desktop](docs/qa/desktop.png), [mobile](docs/qa/mobile.png), [order modal](docs/qa/order-modal.png), [mobile menu](docs/qa/mobile-menu.png).
+Local visual QA evidence: [desktop](docs/qa/desktop.png), [mobile](docs/qa/mobile.png), [order modal](docs/qa/order-modal.png), [mobile menu](docs/qa/mobile-menu.png). Current live/reference evidence and limitations are indexed in the [final audit](docs/FINAL-COMPLIANCE-AUDIT.md).
 
 ## Architecture and framework choice
 
@@ -119,7 +123,7 @@ Homepage is a Draft & Publish single type. Its sections include brand/navigation
 
 | Components | Editable content |
 | --- | --- |
-| Shared (4) | Link, responsive image/alt text, brand, SEO |
+| Shared (5) | Link, responsive image/alt text, brand, SEO, optional product video |
 | Content (6) | Text item, specification group, card/secondary image, feature, gallery item, product/price |
 | Layout (2) | Navigation and footer, including repeatable links/credits |
 | Sections (7) | Hero, specifications, audiences, features, box, gallery, notification form copy |
@@ -131,6 +135,36 @@ In **Content Manager → Homepage**, edit structured fields/media, save a draft 
 Notification Submission is a private collection with email, fixed source, idempotency key and timestamps. Administrators can inspect entries. It has no list/read/update/delete Content API routes. The create endpoint requires the separate server secret; the homepage read token cannot create submissions. Database indexes enforce normalized-email/idempotency uniqueness under concurrency. Limits are **5 new submissions/client/15 minutes and 100 globally/hour**, shared through PostgreSQL, with no raw IP storage. Duplicate retries return generic success. The public gateway also checks Origin, JSON type, a 2KB body limit and a honeypot.
 
 Menus/dialogs use native dialog focus management, Escape/Close/backdrop dismissal and focus return. Carousels provide bounded previous/next, thumbnails, progress controls and keyboard arrows. Desktop feature/gallery scenes also advance with scroll; mobile/reduced-motion modes retain direct controls without pinned scrolling. Unverified autoplay/wraparound/swipe behaviour was not invented. Scroll and hover motion respect reduced-motion preferences.
+
+## CMS animation media and final fixes
+
+The current model has **20 reusable components**. All additions are optional: no seed/data migration/backfill is run and no existing published Homepage, user, token or submission is replaced. Strapi's normal schema synchronization adds the optional fields/component table when the updated CMS starts; this is not a zero-schema-change release. No production schema change was executed during development.
+
+- **Footer:** `contributors` continues to hold names/links. `contributorsLabel` optionally overrides the existing `builtBy` trigger label; `contributorsCloseLabel` optionally overrides the existing notification close label. The responsive contributor dialog supports native focus containment, keyboard access, close button, Escape, outside click and focus return. Empty contributor lists retain the existing plain credit.
+- **Hero → animationFrames:** upload/select **exactly 75 WebP images named `000.webp` through `074.webp`** in a dedicated Media Library folder. The Media Library **Name** must retain that numbered filename; selection order does not matter. Keep total original bytes plus the 608-byte bundle header below **2 MiB**, with each frame at most **256 KiB**. The committed reference set in `frontend/public/motion/hero/` meets that budget. Missing/invalid sets use the existing reference sequence; a remote load/budget failure also falls back safely.
+- **Binary delivery:** do **not** upload `hero.frames.bin` or relax upload MIME restrictions. Next.js `/api/motion/hero?v=<content-version>` reads only published CMS frames, validates configured media origins, fetches four files concurrently and produces the same 75-frame binary format. Two cached versions/2 MiB each and two concurrent builds bound server memory/work. Each version is cached in-process for five minutes; each request checks the currently published version. CMS changes produce a new version on refresh, without rebuilding the frontend. S3 URLs/credentials are not accepted from request parameters; no new environment variable or bucket CORS setting is needed.
+- **Worker/performance:** the existing worker still decodes at most two images concurrently, retains the original decoded/encoded cache budgets and skips obsolete poses. CMS mode uses one binary transfer rather than 75 browser/S3 requests; unavailable CMS bundles fall back to the packaged bundle/frames. Mobile, Save-Data and reduced-motion behavior are preserved. Source frame pixels are not recompressed. Cold bundle assembly adds initial server-side latency; no new production FPS claim is made.
+- **Audience/card → video:** the reusable `shared.product-video` component exposes `enabled`, `file`, `loop`, `playLabel` and `pauseLabel`. Assign browser-compatible MP4/WebM media through Strapi's existing upload provider. An absent component retains known legacy footage; an explicitly disabled component or an enabled component without a usable file shows the CMS still. The body-video fallback follows the original poster asset's identity, **not the fourth array position**. Reordering or adding cards therefore does not attach footage to unrelated content. Loading/playback errors keep the CMS poster; videos pause offscreen and respect reduced motion.
+
+Local verification: all eight standard type/lint/motion/build/storage/seed checks passed; motion unit tests are **15/15**. `tests/homepage-media.cjs` uses a newly created **localhost-only PostgreSQL schema**, saves/publishes/populates the new fields, checks real local HTTP form validation/storage and concurrent duplicate prevention, verifies the original public Homepage/users/tokens/submissions are unchanged, then destroys only its temporary schema. It registers media metadata fixtures, not real S3 uploads. `frontend/scripts/final-fixes-browser.cjs` uses a separate local HTTP fixture to verify every one of the 75 painted poses forward/reverse in legacy and CMS modes, media replacement without a frontend restart, fallback paths, contributor focus/dismissal at 320/390/768/1440px, mobile navigation/gallery, form states and reduced motion. Test process settings are temporary; no `.env` file is rewritten. See [browser evidence](docs/qa/final-fixes/verification.json).
+
+Reproduce the additional local checks after the standard builds:
+
+```powershell
+node tests/homepage-media.cjs
+node frontend/scripts/final-fixes-browser.cjs --playwright "<existing Playwright module path>" --chrome "<Chrome executable path>"
+```
+
+The browser fixture uses port 3105; the isolated Strapi HTTP check uses port 1339. The latter refuses non-local database hosts. Neither command targets production.
+
+**Security review:** CMS audit remains **29 affected packages (5 high, 22 moderate, 2 low)**; exploitability was not demonstrated. The current dependency/lockfiles are unchanged. Registry review found no patched same-major `koa-body@6`/`koa-session@7` for their nested Zod 3, and no patched `deepmerge@4` release. Other suggestions require major dependency changes or even a Strapi downgrade. The available Strapi 5.61.1 patch's core dependency diff only changes internal Strapi versions, so it was not adopted as an unsupported security fix. No `npm audit fix --force`, forced Zod 3→4 replacement, provider change or infrastructure workaround was used. Review unresolved advisories separately before production acceptance.
+
+### Owner-controlled release steps (not executed)
+
+1. Review the diff and the [updated audit](docs/FINAL-COMPLIANCE-AUDIT.md); commit/push only the prepared relevant paths when ready. Pushing can trigger Git-connected Railway deployments if automatic deployments are enabled: coordinate the service order below before pushing. No deployment setting was changed by the agent.
+2. Use the existing PostgreSQL backup process before the approved release. Release the **CMS first** through the existing Railway process with its current `/cms` root, `npm run build`, `npm start`, variables and S3 provider. Let Strapi synchronize the optional schema additions; **do not run a seed, import, data migration or reset command**. Verify CMS `/api/health` and the admin interface.
+3. Release the frontend through its existing `/frontend` service (`npm run build`, `npm start`), with current variables unchanged. Verify homepage/health/noindex, existing asset fallback, contributor dialog and forms visually. No extra service or storage setting is required.
+4. Existing published content needs no edits to remain functional. **Only with explicit production-write approval**, optionally upload/select frames/videos and publish a reviewed Homepage change. Refresh the frontend and verify the new media without another frontend deployment. Then perform one controlled form/storage check and verify reviewer access. Private S3 upload/signing and post-deploy performance/persistence still require production verification.
 
 ## Environment variables
 
@@ -222,7 +256,7 @@ Final checklist:
 
 - [x] Original homepage code, CMS structure, forms, noindex and local QA.
 - [x] Environment examples, separate service manifests, deployment instructions and recording script.
-- [ ] Actual live frontend URL verified.
+- [x] Actual live frontend URL verified read-only: https://surge-global-frontend-production.up.railway.app/.
 - [ ] Actual Strapi admin URL and all three reviewer logins verified and shared securely.
 - [ ] GitHub repository URL published/shared with the three reviewers.
 - [ ] New uploaded media and PostgreSQL records survive real redeploys.
@@ -257,7 +291,7 @@ Use the same origin in frontend `PUBLIC_SITE_URL` if it is explicitly set. The t
 
 Verified locally: both TypeScript checks/builds and production start commands (CMS on test port 1338, frontend on 3001 and final build on 3002); CMS readiness/admin HTTP 200; real PostgreSQL connectivity; draft isolation and publish-without-frontend-rebuild; empty/unpublished fallback; read-only token boundaries; form validation, origin/type/body checks, honeypot, real storage, concurrent duplicate prevention and 429 responses; browser form success/error recovery; dialog Escape/focus return; mobile menu/anchor/order flow; feature/gallery controls and thumbnails; no horizontal overflow at 320/390/768/1440 widths; reduced motion; no browser page errors; noindex retained. Both Railway manifests validate against Railway's current JSON schema. S3 configuration/ACL omission and the production local-storage rejection guard were checked without claiming a live bucket operation. Long private values were absent from **325 frontend/admin public JavaScript files**; environment files/backups/uploads are ignored. Test data was cleaned up.
 
-Not verified: actual Railway/Linux deployment, bucket upload/delete/redeploy persistence with real credentials, logged-in admin UI editing/reviewer accounts, invitation delivery or a completed screen recording. UI publishing was verified through Strapi Document Service plus live HTTP, not automated admin login.
+Current read-only production checks confirm the live frontend, CMS image delivery and noindex. Not verified in the final audit: Railway dashboard/runtime settings, production form persistence, publishing without redeployment, bucket upload/delete/redeploy persistence, logged-in admin UI/reviewer accounts, invitation delivery or a completed recording. The publishing checks described above were local, through Strapi Document Service plus HTTP, not a production admin login. GitHub currently has only the owner as a collaborator and no pending invitations.
 
 Storage startup fix verified locally: CMS typecheck/build passed; `tests/storage-config.cjs` checks the real installed provider's Location/fallback URL generation, private signing, exact-host CSP and retained persistence/credential guards without remote calls. A production CMS process with the Railway guard enabled, `UPLOAD_BASE_URL` absent and clearly synthetic S3 test credentials started against existing local PostgreSQL; health/admin returned HTTP 200. That temporary process was stopped. This validates startup configuration, not the real Railway bucket or its credentials. No Railway deployment or real bucket operation was performed for this fix.
 
@@ -265,7 +299,7 @@ Storage startup fix verified locally: CMS typecheck/build passed; `tests/storage
 
 - Explicit uncached reads favour predictable publishing over caching complexity; higher traffic could use authenticated invalidation/webhooks and measured cache lifetimes.
 - Database uniqueness/throttling handle retries and replicas without Redis. The intentionally small assignment quota is not a newsletter platform; larger deployments should add operational monitoring and tune retention/rate policy.
-- Original lightweight CSS/IntersectionObserver motion approximates the observed pen framing, block wipes and reveals. Exact original 3D/frame-by-frame timing and every uninspected responsive state are not claimed as pixel-perfect. No unverified carousel autoplay/wraparound was added.
+- The desktop hero uses a 75-frame raster sequence, decoded in a bounded worker/cache; CSS/IntersectionObserver handle scene wipes and reveals. Optional CMS frames/videos now replace the packaged reference fallbacks; existing content can keep those fallbacks without a backfill. Frame poses are verifiable, but exact original scroll timing and every responsive state are not claimed as pixel-perfect. No unverified carousel autoplay/wraparound was added. [Performance measurements and limits](frontend/PERFORMANCE.md).
 - The media provider requires a correctly configured private bucket/signing or public CDN. Local uploads are development-only; no production persistence success is claimed before a real redeploy test. Removing the optional base-URL startup requirement does not verify bucket credentials or remote upload access.
 - Same-major security overrides update pinned **Zod 4.4.3 → 4.6.7** and **Nodemailer 10.0.9 → 10.4.0**. Type/build/runtime and integration checks cover this combination. The CMS audit decreased from 37 findings/23 high to **29 findings (2 low, 22 moderate, 5 high)**. Remaining findings include legacy Zod 3 consumers and upstream dependencies requiring incompatible major changes; those were not forced. Review/resolve residual advisories before production acceptance. Frontend's previous audit had zero findings.
 - Further work with more time: measured animation/fidelity refinement, broader accessibility/browser testing, live storage/backup restoration tests, editor field-layout polish, monitoring and dependency remediation.

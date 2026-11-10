@@ -25,6 +25,11 @@
       "type": "component",
       "component": "shared.image",
       "repeatable": false
+    },
+    "video": {
+      "type": "component",
+      "component": "shared.product-video",
+      "repeatable": false
     }
   }
 }

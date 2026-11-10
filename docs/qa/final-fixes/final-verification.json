@@ -1,0 +1,127 @@
+{
+  "branch": "codex/complete-homepage-assignment",
+  "head": "2f5b9448a1eb66d8ad0674ec120c33b04bebda69",
+  "productionChanges": false,
+  "environmentFilesWritten": false,
+  "initialTrackedModifiedFilesReviewed": 18,
+  "commands": [
+    {
+      "command": "npm --prefix frontend run typecheck",
+      "exitCode": 0
+    },
+    {
+      "command": "npm --prefix frontend run lint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm --prefix frontend run test:motion",
+      "exitCode": 0
+    },
+    {
+      "command": "npm --prefix frontend run build",
+      "exitCode": 0
+    },
+    {
+      "command": "npm --prefix cms run typecheck",
+      "exitCode": 0
+    },
+    {
+      "command": "npm --prefix cms run build",
+      "exitCode": 0
+    },
+    {
+      "command": "node tests/storage-config.cjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node tests/homepage-seed.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node tests/homepage-media.cjs",
+      "exitCode": 0
+    }
+  ],
+  "unitTests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "browser": {
+    "mode": "isolated local CMS/notification fixture; not production persistence",
+    "checks": [
+      "legacy published payload: all 75 forward/reverse poses",
+      "CMS contributor links, responsive bounds, keyboard focus, Escape, outside click and close control",
+      "mobile navigation, anchors, gallery thumbnails and keyboard",
+      "client validation, local-only server forwarding, failure recovery and success; no production/DB writes",
+      "CMS-selected 75-frame bundle, bounded single transfer/cache reuse, reordered card video and disabled audience video",
+      "published fixture media replacement changes pixels/version without restarting or rebuilding frontend",
+      "failed CMS frame source falls back to complete bundled legacy animation",
+      "CMS bundle works through main-thread Image.decode fallback when worker/bitmap APIs unavailable",
+      "reduced motion requests no frame worker/bundle/video",
+      "zero browser page errors"
+    ],
+    "pageErrors": []
+  },
+  "secrets": {
+    "knownValuesChecked": 19,
+    "publicJavaScriptFiles": 325,
+    "matches": [],
+    "scope": "Known current env values and app keys; tracked/relevant text and built public JS, not a full Git-history audit"
+  },
+  "sensitivePathsChanged": [],
+  "stagedFiles": [],
+  "relevantFiles": [
+    "README.md",
+    "cms/src/components/content/card.json",
+    "cms/src/components/layout/footer.json",
+    "cms/src/components/sections/audiences.json",
+    "cms/src/components/sections/hero.json",
+    "cms/src/components/shared/product-video.json",
+    "cms/src/utils/homepage-populate.ts",
+    "cms/types/generated/components.d.ts",
+    "docs/FINAL-COMPLIANCE-AUDIT.md",
+    "docs/qa/final-audit/browser-results.json",
+    "docs/qa/final-audit/dependency-audit.json",
+    "docs/qa/final-audit/desktop-scroll-samples.jpg",
+    "docs/qa/final-audit/desktop-top-comparison.jpg",
+    "docs/qa/final-audit/detail-results.json",
+    "docs/qa/final-audit/final-browser-details.json",
+    "docs/qa/final-audit/interaction-results.json",
+    "docs/qa/final-audit/mobile-scroll-samples.jpg",
+    "docs/qa/final-audit/mobile-top-comparison.jpg",
+    "docs/qa/final-audit/order-comparison.jpg",
+    "docs/qa/final-audit/reference-contributors.png",
+    "docs/qa/final-audit/verification-results.json",
+    "docs/qa/final-fixes/commit-paths.txt",
+    "docs/qa/final-fixes/contributors-1440.png",
+    "docs/qa/final-fixes/contributors-320.png",
+    "docs/qa/final-fixes/contributors-390.png",
+    "docs/qa/final-fixes/contributors-768.png",
+    "docs/qa/final-fixes/final-verification.json",
+    "docs/qa/final-fixes/verification.json",
+    "docs/railway-walkthrough.md",
+    "frontend/PERFORMANCE.md",
+    "frontend/README.md",
+    "frontend/package.json",
+    "frontend/public/motion/frame-decoder.js",
+    "frontend/scripts/final-fixes-browser.cjs",
+    "frontend/scripts/motion-media.test.mjs",
+    "frontend/scripts/worker-decoder.test.mjs",
+    "frontend/src/app/api/motion/hero/route.ts",
+    "frontend/src/components/homepage/ContributorPopover.tsx",
+    "frontend/src/components/homepage/HeroMotion.tsx",
+    "frontend/src/components/homepage/HomepageView.tsx",
+    "frontend/src/components/homepage/ProductVideo.tsx",
+    "frontend/src/components/homepage/interactions.module.css",
+    "frontend/src/lib/frame-decoder.ts",
+    "frontend/src/lib/hero-media.ts",
+    "frontend/src/lib/homepage-types.ts",
+    "frontend/src/lib/motion-media.ts",
+    "tests/homepage-media.cjs"
+  ],
+  "excludedUnrelatedFiles": [
+    "cors.json"
+  ],
+  "missingDocumentationLinks": [],
+  "performance": "All painted poses/functionality checked; new physical-device FPS and production cold-start performance not measured"
+}

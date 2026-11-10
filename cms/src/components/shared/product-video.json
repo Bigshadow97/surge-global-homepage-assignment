@@ -1,0 +1,11 @@
+{
+  "collectionName": "components_shared_product_videos",
+  "info": { "displayName": "Product video", "description": "Optional override. Disable to show only the CMS image; assign a video to replace legacy footage." },
+  "attributes": {
+    "enabled": { "type": "boolean", "default": true },
+    "file": { "type": "media", "multiple": false, "allowedTypes": ["videos"] },
+    "loop": { "type": "boolean", "default": false },
+    "playLabel": { "type": "string", "default": "Play product animation" },
+    "pauseLabel": { "type": "string", "default": "Pause product animation" }
+  }
+}

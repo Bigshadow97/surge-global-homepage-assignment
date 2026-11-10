@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-10",
+  "sourceSha": "2f5b9448a1eb66d8ad0674ec120c33b04bebda69",
+  "branch": "codex/complete-homepage-assignment",
+  "productionSha": "user-reported; not independently verified",
+  "github": {
+    "private": true,
+    "collaborators": 1,
+    "ownerOnly": true,
+    "pendingInvitations": 0,
+    "remoteBranchMatches": true
+  },
+  "checks": [
+    {
+      "command": "npm --prefix frontend run typecheck",
+      "exitCode": 0
+    },
+    {
+      "command": "npm --prefix frontend run lint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm --prefix frontend run test:motion",
+      "exitCode": 0
+    },
+    {
+      "command": "npm --prefix frontend run build",
+      "exitCode": 0
+    },
+    {
+      "command": "npm --prefix cms run typecheck",
+      "exitCode": 0
+    },
+    {
+      "command": "npm --prefix cms run build",
+      "exitCode": 0
+    },
+    {
+      "command": "node tests/storage-config.cjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node tests/homepage-seed.mjs",
+      "exitCode": 0
+    }
+  ],
+  "motionTests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "trackedSecretScan": {
+    "trackedFiles": 232,
+    "knownPrivateValuesChecked": 8,
+    "matches": 0,
+    "trackedRealEnvironmentFiles": 0,
+    "trackedGeneratedDirectories": 0,
+    "stagedFiles": 0,
+    "scope": "current tracked source; not full Git history"
+  },
+  "manualProductionWrites": "none",
+  "interactions": {
+    "menuAnchor": {
+      "hash": "#specifications",
+      "y": 824,
+      "menuOpen": false
+    },
+    "thumbnail": "5 / 5",
+    "keyboard": "4 / 5",
+    "backdropDismissed": true
+  },
+  "dependencies": {
+    "frontend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "cms": {
+      "info": 0,
+      "low": 2,
+      "moderate": 22,
+      "high": 5,
+      "critical": 0,
+      "total": 29
+    }
+  },
+  "publicBundleScan": {
+    "javascriptFiles": 325,
+    "knownPrivateValuesChecked": 8,
+    "matches": 0
+  },
+  "documentationLinkCheck": {
+    "missing": []
+  }
+}
