@@ -20,7 +20,10 @@ export function Interactions({ children, form, closeLabel, anchorId }: {
     return () => { document.body.style.overflow = previous; };
   }, [open]);
   useEffect(() => {
-    if (window.location.hash === `#${anchorId}`) setOpen(true);
+    const syncHash = () => { if (window.location.hash === `#${anchorId}`) setOpen(true); };
+    const initial = requestAnimationFrame(syncHash);
+    window.addEventListener('hashchange', syncHash);
+    return () => { cancelAnimationFrame(initial); window.removeEventListener('hashchange', syncHash); };
   }, [anchorId]);
   function close() {
     dialog.current?.close(); setOpen(false);

@@ -4,16 +4,33 @@ import { useEffect, useRef, useState } from 'react';
 
 export function ScrollReveals() {
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) return;
     const root = document.documentElement;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) { (entry.target as HTMLElement).dataset.visible = 'true'; observer.unobserve(entry.target); }
       });
     }, { threshold: 0.08 });
-    document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
-    root.dataset.motion = 'on';
-    return () => { observer.disconnect(); delete root.dataset.motion; };
+    const watched = new WeakSet<Element>();
+    function register() {
+      document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(element => {
+        if (watched.has(element)) return;
+        watched.add(element);
+        // An already-viewed heading must not disappear after hydration/preferences.
+        if (motion.matches || element.getBoundingClientRect().top < innerHeight) element.dataset.visible = 'true';
+        else observer.observe(element);
+      });
+    }
+    function preference() {
+      if (motion.matches) { delete root.dataset.motion; document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(element => { element.dataset.visible = 'true'; }); }
+      else root.dataset.motion = 'on';
+      register();
+    }
+    const additions = new MutationObserver(register);
+    additions.observe(document.body, { childList: true, subtree: true });
+    preference(); motion.addEventListener('change', preference);
+    return () => { observer.disconnect(); additions.disconnect(); motion.removeEventListener('change', preference); delete root.dataset.motion; };
   }, []);
   return null;
 }

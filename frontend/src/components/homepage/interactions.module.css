@@ -22,6 +22,10 @@
 .menuHeader button { background: transparent; border: 0; font-size: 44px; line-height: 1; padding: 0 8px; }
 .mark { justify-self: end; width: 30px; height: 30px; }
 .carousel { position: relative; }
+.carousel:focus-visible { outline: 2px solid #ff2200; outline-offset: -2px; }
+.sceneViewport { position: relative; isolation: isolate; }
+.slide { opacity: 0; position: absolute; inset: 0; pointer-events: none; transition: opacity .4s ease; }
+.slide[data-active=true] { opacity: 1; position: relative; pointer-events: auto; z-index: 1; }
 .slide[hidden] { display: none; }
 .carouselControls { position: absolute; z-index: 1; inset: auto 40px 48px; display: flex; justify-content: space-between; align-items: center; color: white; pointer-events: none; }
 .carouselControls button { pointer-events: auto; background: #0007; border: 1px solid #ffffff50; color: white; width: 48px; height: 48px; border-radius: 50%; font-size: 24px; }
@@ -37,13 +41,31 @@
 .thumbnails button[aria-current=true] { opacity: 1; border-color: white; }
 .thumbnails picture, .thumbnails img { width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  .scrollScene { height: calc((var(--slide-count) - 1) * 75svh + 100svh); }
+  .scrollScene { height: calc(var(--slide-count) * 100svh); }
   .sceneViewport { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .sceneViewport .slide > article { min-height: calc(100svh - 80px); }
-  .sceneViewport .slide > figure { height: calc(100svh - 80px); min-height: 0; }
+  .sceneViewport .slide > article { min-height: 100svh; }
+  .sceneViewport .slide > figure { height: 100svh; min-height: 0; }
   .sceneViewport .slide > figure picture, .sceneViewport .slide > figure img { height: 100%; object-fit: cover; }
   .sceneViewport .carouselControls { bottom: 80px; }
   .sceneViewport .progress { bottom: 75px; }
+}
+
+.carouselControls, .progress, .thumbnails { z-index: 2; }
+.carouselControls { bottom: 90px; }
+.carouselControls button { border-radius: 4px; width: 44px; height: 44px; border: 0; background: #ffffff12; backdrop-filter: blur(8px); }
+.carouselControls button:hover:not(:disabled) { background: #ffffff30; }
+.thumbnails { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: transparent; padding: 0; }
+.thumbnails button { border-radius: 3px; }
+.progress { z-index: 3; bottom: 72px; }
+.featureCarousel .progress { left: 40px; right: 40px; bottom: 25px; }
+.featureCarousel .carouselControls { bottom: 55px; }
+@media (max-width: 900px) {
+  .thumbnails { max-width: calc(100% - 24px); gap: 6px; }
+  .thumbnails button { width: clamp(40px, 13vw, 58px); min-width: 0; flex-shrink: 1; }
+  .featureCarousel .progress { left: 13%; right: 13%; bottom: 12px; }
+  .featureCarousel .sceneViewport { padding-bottom: 44px; background: #111; }
+  .featureCarousel .carouselControls { position: relative; inset: auto; margin: 0 12px; }
+  .featureCarousel .carouselControls span { display: none; }
 }
 @media (max-width: 900px) {
   .mobileNavigation { display: block; }

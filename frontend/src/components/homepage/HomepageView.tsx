@@ -6,6 +6,8 @@ import { NotificationForm } from './NotificationForm';
 import { Carousel } from './Carousel';
 import { ScrollReveals } from './Motion';
 import { HeroMotion } from './HeroMotion';
+import { ScrollScene } from './ScrollScene';
+import { ProductVideo } from './ProductVideo';
 import styles from './homepage.module.css';
 
 function ContentCard({ card, mediaFirst = true }: { card: Card; mediaFirst?: boolean }) {
@@ -25,9 +27,7 @@ export function HomepageView({ page }: { page: Homepage }) {
   }).format(Number(page.product.price));
   const links = page.navigation.links.map(link => <CmsLink key={link.id} link={link} />);
 
-  return <Interactions form={<NotificationForm copy={page.notification} />} closeLabel={page.notification.closeLabel} anchorId={page.notification.anchorId}>
-    <ScrollReveals />
-    <header className={styles.header}>
+  const header = <header className={styles.header}>
       <a className={styles.brand} href="#top" aria-label={page.brand.name}>
         {page.brand.logo ? <CmsImage image={{ desktop: page.brand.logo, alt: page.brand.name }} /> : page.brand.name}
       </a>
@@ -46,9 +46,12 @@ export function HomepageView({ page }: { page: Homepage }) {
         <CmsImage image={{ desktop: page.brand.mark, decorative: true }} />
         <span>{page.product.orderLabel} <span className={styles.muted}>{page.product.name}</span> · {price}</span>
       </OrderTrigger>
-    </header>
+    </header>;
+  return <Interactions form={<NotificationForm copy={page.notification} />} closeLabel={page.notification.closeLabel} anchorId={page.notification.anchorId}>
+    <ScrollReveals />
     <main id="top">
       <HeroMotion>
+        {header}
         <CmsImage className={styles.heroImage} image={page.hero.image} eager />
         <div className={styles.heroCopy}>
           {page.hero.eyebrow && <p>{page.hero.eyebrow}</p>}
@@ -56,7 +59,7 @@ export function HomepageView({ page }: { page: Homepage }) {
           {page.hero.link && <CmsLink link={page.hero.link} />}
         </div>
       </HeroMotion>
-      {page.specifications && <section id={page.specifications.anchorId} className={styles.specifications}>
+      {page.specifications && <ScrollScene id={page.specifications.anchorId} className={styles.specifications} stageClassName={styles.specStage} darkWipe length={2.8}>
         <h2 className={styles.sectionTitle} data-reveal><span>{page.specifications.eyebrow}</span>{page.specifications.title}</h2>
         <div className={styles.specBody}>
           <CmsImage className={styles.specImage} image={page.specifications.image} />
@@ -65,7 +68,7 @@ export function HomepageView({ page }: { page: Homepage }) {
             <ul>{group.items.map(item => <li key={item.id}>{item.text}<span aria-hidden="true">•</span></li>)}</ul>
           </article>)}</div>
         </div>
-      </section>}
+      </ScrollScene>}
       {(page.statement || page.audiences) && <section className={styles.audienceSection} id={page.audiences?.anchorId}>
         {page.statement && <p className={styles.statement} data-reveal>{page.statement}</p>}
         {page.audiences && <>
@@ -75,11 +78,11 @@ export function HomepageView({ page }: { page: Homepage }) {
               <div className={styles.audiences}>{page.audiences.groups.map(card => <ContentCard key={card.id} card={card} />)}</div>
             </div>
           </div>
-          <CmsImage className={styles.audienceImage} image={page.audiences.image} />
+          <ProductVideo clip="nib" className={styles.audienceImage}><CmsImage image={page.audiences.image} /></ProductVideo>
         </>}
       </section>}
       {page.features && <section id={page.features.anchorId}>
-        <h2 className={`${styles.sectionTitle} ${styles.featuresTitle}`}>{page.features.title}</h2>
+        <h2 className={`${styles.sectionTitle} ${styles.featuresTitle}`} data-reveal>{page.features.title}</h2>
         <Carousel label={page.features.title} previousLabel={page.features.previousLabel || page.features.title}
           nextLabel={page.features.nextLabel || page.features.title} compact names={page.features.items.map(item => item.title)}
           thumbnails={page.features.items.map(item => <CmsImage key={item.id} image={item.thumbnail ? { desktop: item.thumbnail, decorative: true } : { ...item.image, decorative: true }} />)}
@@ -93,13 +96,20 @@ export function HomepageView({ page }: { page: Homepage }) {
         </article>)} />
       </section>}
       {page.box && <section id={page.box.anchorId} className={styles.box}>
+        <div className={styles.boxHeading}>
         <h2 className={styles.sectionTitle} data-reveal><span>{page.box.eyebrow}</span>{page.box.title}</h2>
         {page.box.description && <p className={styles.boxDescription}>{page.box.description}</p>}
-        <div className={styles.boxGrid}>{page.box.items.map(card => <ContentCard key={card.id} card={card} mediaFirst={false} />)}</div>
+        </div>
+        <div className={styles.boxGrid}>{page.box.items.map((card, index) => index === 0
+          ? <ScrollScene key={card.id} length={1.8} className={styles.boxReveal}><ContentCard card={card} mediaFirst={false} /></ScrollScene>
+          : <ContentCard key={card.id} card={card} mediaFirst={false} />)}</div>
         {page.box.statement && <p className={styles.boxStatement} data-reveal>{page.box.statement}</p>}
       </section>}
       {!!page.details?.length && <section className={styles.details}>
-        {page.details.map(card => <ContentCard key={card.id} card={card} />)}
+        {page.details.map((card, index) => <article key={card.id} className={styles.detailCard}>
+          {index === 3 ? <ProductVideo clip="body" loop><CmsImage image={card.image} /></ProductVideo> : <CmsImage image={card.image} />}
+          <h3>{card.title}</h3>{card.body && <p>{card.body}</p>}{card.link && <CmsLink link={card.link} />}
+        </article>)}
       </section>}
       {page.gallery && <section id={page.gallery.anchorId} className={styles.gallery}>
         {page.gallery.title && <h2 className={styles.sectionTitle}>{page.gallery.title}</h2>}
@@ -109,7 +119,7 @@ export function HomepageView({ page }: { page: Homepage }) {
           slides={page.gallery.items.map(item => <figure key={item.id} className={styles.galleryItem}
           style={item.backgroundColor && /^#[0-9a-f]{6}$/i.test(item.backgroundColor) ? { backgroundColor: item.backgroundColor } : undefined}>
           <CmsImage image={item.image} />
-          <figcaption>{item.caption || item.name}</figcaption>
+          <figcaption>{(item.caption || item.name).split(/(?<=\.)\s+/).map((line, index) => <span key={index}>{line}</span>)}</figcaption>
         </figure>)} />
       </section>}
     </main>

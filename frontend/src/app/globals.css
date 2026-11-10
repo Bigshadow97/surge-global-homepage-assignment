@@ -12,7 +12,7 @@
 }
 :root { --font-editorial: 'Instrument Serif', Georgia, serif; --font-ui: 'Inter', system-ui, sans-serif; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: var(--font-ui); line-height: 1.4; background: white; color: black; }
+body { margin: 0; font-family: var(--font-ui); line-height: 1.4; background: white; color: black; overflow-x: clip; }
 h1, h2, h3, h4, p, ul { margin: 0; }
 h1, h2 { font-family: var(--font-editorial); font-weight: 400; }
 ul { padding: 0; }
