@@ -52,7 +52,7 @@
 
 .carouselControls, .progress, .thumbnails { z-index: 2; }
 .carouselControls { bottom: 90px; }
-.carouselControls button { border-radius: 4px; width: 44px; height: 44px; border: 0; background: #ffffff12; backdrop-filter: blur(8px); }
+.carouselControls button { border-radius: 4px; width: 44px; height: 44px; border: 0; background: #ffffff18; }
 .carouselControls button:hover:not(:disabled) { background: #ffffff30; }
 .thumbnails { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: transparent; padding: 0; }
 .thumbnails button { border-radius: 3px; }

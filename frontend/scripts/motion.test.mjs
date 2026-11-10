@@ -22,3 +22,13 @@ test('both lazy-loaded product clips ship as MP4 media', async () => {
     assert.ok(bytes.length > 1000 && bytes.length < 4 * 1024 * 1024);
   }
 });
+test('single-transfer bundle contains the exact original 75 WebP byte streams', async () => {
+  const bytes = await readFile(new URL('hero.frames.bin', root));
+  assert.equal(bytes.toString('ascii', 0, 4), 'NOTA');
+  assert.equal(bytes.readUInt16LE(4), 75); assert.equal(bytes.readUInt16LE(6), 1);
+  for (let index = 0; index < 75; index++) {
+    const offset = bytes.readUInt32LE(8 + index * 8), size = bytes.readUInt32LE(12 + index * 8);
+    const original = await readFile(new URL(`hero/${String(index).padStart(3, '0')}.webp`, root));
+    assert.deepEqual(bytes.subarray(offset, offset + size), original);
+  }
+});

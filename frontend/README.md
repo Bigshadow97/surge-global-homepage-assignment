@@ -1,5 +1,7 @@
 # NŌTA frontend fidelity pass
 
+Latest scroll optimization measurements, bottlenecks, limits and reproduction commands: [PERFORMANCE.md](PERFORMANCE.md). The 75-frame artwork is unchanged; production builds now generate its encoded transfer bundle automatically.
+
 Frontend-only changes; server-side CMS reads, dynamic content, submission routes, SEO/noindex, backend, service configuration and environment files are preserved. No deployment, commit or push was performed for this pass.
 
 ## Reference inspection and motion assets
@@ -17,7 +19,7 @@ These are frontend design assets and ship with the application; they are not add
 
 ## Behaviour and performance
 
-- Desktop hero: sticky viewport, actual frame sequence, staggered white block exit and pinned navigation within the hero chapter. A maximum of ten resized ImageBitmaps is retained, four decodes can be in flight, and canvas resolution is capped at 1.5× DPR. There is no perpetual rendering loop; updates are scheduled on scroll/resize. Bitmaps and requests are disposed on unmount.
+- Desktop hero: sticky viewport, actual frame sequence, staggered white block exit and pinned navigation within the hero chapter. A lazy worker permits two decode jobs; the decoded cache is bounded by ten frames and 32/64MiB, with a separate 2MiB encoded cache. Canvas resolution is capped at 1.5× DPR and the native 1920px source width. The generated bundle avoids many latency-sensitive requests without changing image bytes. One shared scroll coordinator caches geometry, and unchanged frames are not redrawn. Bitmaps and requests are disposed on unmount; decoded offscreen frames are released. See the measured results in PERFORMANCE.md.
 - Desktop specifications: pinned typography/product, rising specification panels and the black stepped transition. Smart-paper/colour chapters scrub with scroll and retain manual navigation; slides crossfade without removing accessible controls.
 - Mobile: original CMS still hero, unpinned specifications, stacked layouts, touch navigation, responsive thumbnails, existing full-screen navigation/order dialog.
 - Reduced motion disables pinning/scroll transitions and frame/video loading (apart from the static cover). Save-Data disables frame decoding and decorative videos. Videos load only on entering the viewport and pause when offscreen or the document is hidden. CMS stills remain as fallbacks when playback is unavailable.
@@ -36,7 +38,7 @@ npm --prefix frontend run build
 
 Native `<picture>`/`<img>` is intentional for signed CMS URLs and art direction; that single Next lint recommendation is disabled. Other Next/TypeScript lint rules remain active.
 
-Typecheck, lint, both motion-asset tests and the production build passed. The production dependency audit reports zero findings. The pinned Next ESLint tooling currently reports seven moderate development-only findings through its transitive `minimatch` dependency; ordinary `npm audit fix` does not resolve them within the compatible tree. No forced major dependency overrides were applied.
+Typecheck, lint, the motion test suite and the production build passed. The production dependency audit reports zero findings. The pinned Next ESLint tooling currently reports seven moderate development-only findings through its transitive `minimatch` dependency; ordinary `npm audit fix` does not resolve them within the compatible tree. No forced major dependency overrides were applied.
 
 The final build also started locally in production mode: packaged first/last frames returned HTTP 200, MP4 byte ranges returned 206, noindex remained present, the unavailable-CMS page rendered, and both temporary QA route names returned 404. Known local frontend server secrets were absent from all 11 public JavaScript files. Temporary development/production servers started for this pass were stopped afterward.
 

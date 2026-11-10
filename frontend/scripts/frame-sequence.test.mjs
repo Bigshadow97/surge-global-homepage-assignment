@@ -59,3 +59,38 @@ test('disabling motion prevents stale asynchronous frames from painting', async 
   assert.equal(painted, 0); assert.equal(closed, pending.length);
   player.dispose();
 });
+
+test('same frame is not redrawn until canvas dimensions change', async () => {
+  let paints = 0;
+  const player = createFrameSequence({ async load() { return { close() {} }; }, draw: () => { paints++; } });
+  player.request(0); await settle();
+  for (let i = 0; i < 50; i++) player.request(0);
+  assert.equal(paints, 1);
+  player.request(0, true); assert.equal(paints, 2); player.dispose();
+});
+
+test('queued paint uses latest target and obeys decoded byte budget', async () => {
+  const callbacks = [], painted = []; let alive = 0, peak = 0;
+  const player = createFrameSequence({
+    async load() { alive++; peak = Math.max(peak, alive); return { bytes: 1024, close() { alive--; } }; },
+    maxBytes: 3 * 1024,
+    draw: (_, index) => painted.push(index),
+    schedulePaint: callback => { callbacks.push(callback); return () => { const i = callbacks.indexOf(callback); if (i >= 0) callbacks.splice(i, 1); }; },
+  });
+  player.request(0); await settle(); player.request(20); await settle();
+  while (callbacks.length) callbacks.shift()();
+  assert.deepEqual(painted, [20]); assert.ok(alive <= 3); assert.ok(peak <= 5); // Cache plus two in-flight resources.
+  player.dispose(); assert.equal(alive, 0);
+});
+
+test('fast scroll paints a completed intermediate pose without overshooting the target', async () => {
+  const pending = new Map(), painted = [];
+  const player = createFrameSequence({ load: index => new Promise(resolve => pending.set(index, resolve)), draw: (_, index) => painted.push(index) });
+  player.request(0); pending.get(0)({ close() {} }); await settle();
+  player.request(10);
+  pending.get(20)({ close() {} }); await settle(); // Predicted pose finishes first.
+  player.request(11); assert.equal(painted.at(-1), 0, 'Do not jump ahead to pose 20');
+  pending.get(10)({ close() {} }); await settle(); assert.equal(painted.at(-1), 10);
+  pending.get(11)({ close() {} }); await settle(); assert.equal(painted.at(-1), 11);
+  player.dispose();
+});

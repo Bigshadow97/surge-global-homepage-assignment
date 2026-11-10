@@ -9,6 +9,7 @@ export function Carousel({ slides, thumbnails, names, previousLabel, nextLabel, 
   previousLabel: string; nextLabel: string; label: string; compact?: boolean;
 }) {
   const [active, setActive] = useState(0);
+  const activeIndex = useRef(0);
   const controls = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -16,13 +17,14 @@ export function Carousel({ slides, thumbnails, names, previousLabel, nextLabel, 
     const element = scene.current;
     if (!element) return;
     return observeScrollScene(element, ({ active, visible, progress }) => {
-      if (active && visible) setActive(Math.round(progress * (slides.length - 1)));
+      const selected = Math.round(progress * (slides.length - 1));
+      if (active && visible && selected !== activeIndex.current) { activeIndex.current = selected; setActive(selected); }
     });
   }, [slides.length]);
   if (!slides.length) return null;
   const change = (value: number) => {
     const selected = Math.max(0, Math.min(slides.length - 1, value));
-    setActive(selected);
+    if (selected !== activeIndex.current) { activeIndex.current = selected; setActive(selected); }
     if (scene.current && slides.length > 1 && matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)').matches) {
       const rect = scene.current.getBoundingClientRect();
       const previous = document.documentElement.style.scrollBehavior;

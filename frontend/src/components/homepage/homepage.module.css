@@ -18,7 +18,7 @@
 .heroImage { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .heroImage img { width: 100%; height: 100%; object-fit: contain; }
 .heroWipe { position: absolute; z-index: 3; inset: 0; display: flex; align-items: flex-end; pointer-events: none; }
-.heroWipe span { flex: 1; height: clamp(0%, calc((var(--hero-progress) - .78 - var(--wipe-delay)) * 1300%), 100%); background: #fff; }
+.heroWipe span { flex: 1; height: 100%; transform-origin: bottom; transform: scaleY(clamp(0, calc((var(--hero-progress) - .78 - var(--wipe-delay)) * 13), 1)); background: #fff; }
 .heroCopy { position: absolute; bottom: 40px; left: 40px; right: 40px; }
 .heroCopy h1 { font-size: clamp(64px, 6.67vw, 100px); max-width: 720px; line-height: 1; white-space: pre-line; letter-spacing: -.045em; }
 .heroCopy > a { display: inline-block; margin-top: 1rem; }
@@ -30,7 +30,7 @@
 .specImage { position: absolute; inset: 80px 35% 0; }
 .specImage img { height: 100%; width: 100%; object-fit: contain; }
 .specGrid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.specGrid h3, .specGrid ul { padding: 28px 30px; border-radius: 18px; background: rgb(250 250 250 / 87%); backdrop-filter: blur(6px); }
+.specGrid h3, .specGrid ul { padding: 28px 30px; border-radius: 18px; background: rgb(250 250 250 / 94%); }
 .specGrid ul { list-style: none; margin-top: 3px; }
 .specGrid li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #ddd; }
 .specGrid li:last-child { border: 0; }
@@ -149,6 +149,7 @@
 .scrollScene { --scene-progress: 0; position: relative; }
 .pinnedStage { position: relative; }
 .darkWipe { display: none; }
+.stripeWipe { display: none; }
 .statement { font-size: clamp(40px, 6.67vw, 96px); max-width: 1280px; line-height: 1.05; padding-bottom: 100px; letter-spacing: -.035em; }
 .audienceLayout { margin-top: 60px; margin-bottom: 120px; }
 .audiences { max-width: 420px; margin-left: auto; }
@@ -197,13 +198,16 @@
   .specBody { min-height: 0; height: calc(100svh - 260px); padding: 0; overflow: visible; }
   .specImage { inset: 60px 35% -30%; }
   .specGrid { position: absolute; inset: auto 0 0; transform: translateY(clamp(0px, calc((.48 - var(--scene-progress)) * 900px), 400px)); }
-  .specGrid h3, .specGrid ul { background: rgb(248 248 248 / 88%); }
+  .specGrid h3, .specGrid ul { background: rgb(248 248 248 / 94%); }
   .darkWipe { display: flex; position: absolute; inset: 0; align-items: flex-start; pointer-events: none; }
-  .darkWipe span { flex: 1; height: clamp(0%, calc((var(--scene-progress) - .72 - var(--wipe-delay)) * 850%), 100%); background: #000; }
-  .boxReveal[data-scroll-active=true] .card {
-    min-height: 100svh;
-    mask-image: repeating-linear-gradient(to bottom, #000 0 calc(24px * clamp(0, calc(var(--scene-progress) * 3), 1)), transparent 0 24px);
-  }
+  .darkWipe span { flex: 1; height: 100%; transform-origin: top; transform: scaleY(clamp(0, calc((var(--scene-progress) - .72 - var(--wipe-delay)) * 8.5), 1)); background: #000; }
+  .boxReveal[data-scroll-active=true] .card { min-height: 100svh; }
+  .boxReveal[data-scroll-active=true] .stripeWipe { position: absolute; inset: 0; display: flex; flex-direction: column; pointer-events: none; }
+  .stripeWipe span { flex: 1; background: white; transform-origin: bottom; transform: scaleY(clamp(0, calc(1 - var(--scene-progress) * 3), 1)); }
+  [data-scene-visible=true] > .heroStage > .heroWipe span,
+  [data-scene-visible=true] > .pinnedStage > .darkWipe span,
+  [data-scene-visible=true] > .pinnedStage > .stripeWipe span { will-change: transform; }
+  [data-scene-visible=true] > .pinnedStage .specGrid { will-change: transform; }
 }
 @media (max-width: 900px) {
   .heroCanvas { display: none; }

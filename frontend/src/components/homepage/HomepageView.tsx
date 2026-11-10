@@ -63,7 +63,7 @@ export function HomepageView({ page }: { page: Homepage }) {
         <h2 className={styles.sectionTitle} data-reveal><span>{page.specifications.eyebrow}</span>{page.specifications.title}</h2>
         <div className={styles.specBody}>
           <CmsImage className={styles.specImage} image={page.specifications.image} />
-          <div className={styles.specGrid}>{page.specifications.groups.map(group => <article key={group.id}>
+          <div className={styles.specGrid} data-scene-transform>{page.specifications.groups.map(group => <article key={group.id}>
             <h3>{group.title}</h3>
             <ul>{group.items.map(item => <li key={item.id}>{item.text}<span aria-hidden="true">•</span></li>)}</ul>
           </article>)}</div>
@@ -101,7 +101,7 @@ export function HomepageView({ page }: { page: Homepage }) {
         {page.box.description && <p className={styles.boxDescription}>{page.box.description}</p>}
         </div>
         <div className={styles.boxGrid}>{page.box.items.map((card, index) => index === 0
-          ? <ScrollScene key={card.id} length={1.8} className={styles.boxReveal}><ContentCard card={card} mediaFirst={false} /></ScrollScene>
+          ? <ScrollScene key={card.id} length={1.8} className={styles.boxReveal} stripes><ContentCard card={card} mediaFirst={false} /></ScrollScene>
           : <ContentCard key={card.id} card={card} mediaFirst={false} />)}</div>
         {page.box.statement && <p className={styles.boxStatement} data-reveal>{page.box.statement}</p>}
       </section>}
